@@ -7,9 +7,9 @@ import DnsScout
 ApplicationWindow {
     id: win
     width: 860
-    height: 720
+    height: 760
     minimumWidth: 640
-    minimumHeight: 660
+    minimumHeight: 730
     visible: true
     title: qsTr("DNS Scout")
     color: theme.background
@@ -20,6 +20,23 @@ ApplicationWindow {
     Material.foreground: theme.foreground
 
     readonly property bool rightToLeft: Qt.application.layoutDirection === Qt.RightToLeft
+
+    readonly property var languages: [
+        { code: "zh-CN", name: "中文" },
+        { code: "en", name: "English" },
+        { code: "es", name: "Español" }
+    ]
+    // Regional variants (zh-TW, es-MX) count as their language, and one the app
+    // has no translation for shows in English.
+    function isCurrent(code) {
+        const base = translator.language.split("-")[0];
+        const shown = base === "zh" || base === "es" ? base : "en";
+        return code.split("-")[0] === shown;
+    }
+    function nextLanguage() {
+        const at = languages.findIndex(language => isCurrent(language.code));
+        translator.choose(languages[(at + 1) % languages.length].code);
+    }
 
     readonly property string status: {
         translator.language;
@@ -64,6 +81,7 @@ ApplicationWindow {
     Shortcut { sequence: "Q"; onActivated: win.close() }
     Shortcut { sequence: "Space"; onActivated: backend.optimize() }
     Shortcut { sequence: "R"; onActivated: backend.restore() }
+    Shortcut { sequence: "L"; onActivated: win.nextLanguage() }
 
     // Right-to-left languages mirror the window; the Translator sets the
     // application's layout direction.
@@ -81,19 +99,56 @@ ApplicationWindow {
                 Layout.bottomMargin: 8
                 spacing: 16
 
-                Label {
-                    objectName: "country"
+                ColumnLayout {
                     Layout.fillWidth: true
-                    text: backend.countryCode ? backend.countryName(backend.countryCode, translator.language) : "…"
-                    font.pixelSize: 32
-                    font.bold: true
-                    elide: Text.ElideRight
+                    spacing: 2
+
+                    Label {
+                        objectName: "country"
+                        Layout.fillWidth: true
+                        text: backend.countryCode ? backend.countryName(backend.countryCode, translator.language) : "…"
+                        font.pixelSize: 32
+                        font.bold: true
+                        elide: Text.ElideRight
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        // Keeps its line while empty, so nothing below jumps.
+                        text: backend.address !== "" ? qsTr("Your IP: %1").arg("\u2066" + backend.address + "\u2069") : " "
+                        font.pixelSize: 16
+                        opacity: 0.8
+                        elide: Text.ElideRight
+                    }
                 }
-                Label {
-                    visible: backend.address !== ""
-                    text: qsTr("Your IP: %1").arg("\u2066" + backend.address + "\u2069")
-                    font.pixelSize: 16
-                    opacity: 0.8
+
+                // Each language under its own name, readable to whoever wants it.
+                Row {
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 4
+
+                    Repeater {
+                        model: win.languages
+                        delegate: Button {
+                            id: languageButton
+                            required property var modelData
+                            readonly property bool current: win.isCurrent(modelData.code)
+                            objectName: "language-" + modelData.code
+                            text: modelData.name
+                            font.pixelSize: 16
+                            flat: !current
+                            highlighted: current
+                            Material.roundedScale: theme.radius
+                            focusPolicy: Qt.NoFocus
+                            onClicked: translator.choose(modelData.code)
+                            contentItem: Label {
+                                text: languageButton.text
+                                font: languageButton.font
+                                color: languageButton.current ? theme.accentForeground : theme.foreground
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                        }
+                    }
                 }
             }
 
@@ -214,6 +269,7 @@ ApplicationWindow {
                 model: [
                     { keys: "Space", action: qsTr("Optimize again") },
                     { keys: "R", action: qsTr("Restore previous DNS") },
+                    { keys: "L", action: qsTr("Switch language") },
                     { keys: "?", action: qsTr("Show or hide the shortcuts") },
                     { keys: "Q", action: qsTr("Quit") }
                 ]

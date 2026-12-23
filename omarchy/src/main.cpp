@@ -7,6 +7,7 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 
@@ -29,13 +30,16 @@ int main(int argc, char *argv[]) {
 
     // Installed before anything is translated, and every qsTr() binding is
     // re-evaluated when the Omarchy language changes.
-    Translator translator;
+    // A picture of the window never measures the network or changes its DNS, and
+    // shows the language it was asked for rather than the one picked here.
+    const bool looking = qEnvironmentVariableIsSet("OMARCHY_LOOK_SCREENSHOT");
+    Translator translator({}, ":/i18n", nullptr,
+                          looking ? QString()
+                                  : QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation) + "/language");
     app.installTranslator(&translator);
 
     Theme theme;
     Backend backend({});
-    // A picture of the window never measures the network or changes its DNS.
-    const bool looking = qEnvironmentVariableIsSet("OMARCHY_LOOK_SCREENSHOT");
     if (looking)
         backend.showSample(qEnvironmentVariable("DNS_SCOUT_SAMPLE"));
 

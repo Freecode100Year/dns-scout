@@ -1,16 +1,16 @@
 # DNS Scout · DNS 优选 / DNS Optimizer
 
-| 系统 / System | 说明 / Guide |
+| 系统 / System / Sistema | 说明 / Guide / Guía |
 | --- | --- |
-| **Omarchy（Linux）** | 自动识别国家、优选并应用 DNS：[omarchy/README.md](omarchy/README.md) |
-| **Windows 11 x64** | 见下文 / See below |
+| **Omarchy（Linux）** | [中文](omarchy/README.md) · [English](omarchy/README.en.md) · [Español](omarchy/README.es.md) |
+| **Windows 11 x64** | 见下文 / See below / Ver abajo |
 
-面向 **Windows 11 x64** 的简体中文 / English 免安装桌面工具。候选列表来自
+面向 **Windows 11 x64** 的简体中文 / English / Español 免安装桌面工具。候选列表来自
 [publicdnsserver.com](https://publicdnsserver.com/)，排名由用户本机重新测量。
 
 ## English quick start
 
-DNS Scout is a portable Windows x64 app with Simplified Chinese and English UI. On first launch it follows the Windows display language; use the language selector in the top-right corner to switch at any time. Your choice is saved in `%LOCALAPPDATA%\DNSScout\settings.json`.
+DNS Scout is a portable Windows x64 app with a Simplified Chinese, English, and Spanish UI (Spanish is in the source and will be in the next release). On first launch it follows the Windows display language; use the language selector in the top-right corner to switch at any time. Your choice is saved in `%LOCALAPPDATA%\DNSScout\settings.json`.
 
 1. Choose a region and select **Get list**, or add public IPv4/IPv6 DNS addresses.
 2. Choose a protocol, number of rounds, and test domains, then select **Find best DNS**. Results are ranked by success rate, median latency, and jitter.
@@ -19,9 +19,20 @@ DNS Scout is a portable Windows x64 app with Simplified Chinese and English UI. 
 
 Testing DNS never changes system settings. DNS configuration requires explicit confirmation. See the Chinese guide below for measurement details, limitations, and build instructions.
 
+## Inicio rápido en español
+
+DNS Scout es una aplicación portátil para Windows x64 con interfaz en chino simplificado, inglés y español (el español ya está en el código fuente y llegará con la próxima versión publicada). La primera vez usa el idioma de Windows; puedes cambiarlo arriba a la derecha.
+
+1. Elige una región y pulsa **Obtener lista**, o añade direcciones DNS públicas IPv4/IPv6.
+2. Elige protocolo, rondas y dominios de prueba y pulsa **Buscar el mejor DNS**.
+3. Para cambiar el DNS del sistema, actualiza y selecciona un adaptador, y rellena los campos o pulsa **Usar DNS seleccionados**.
+4. Pulsa **Aplicar DNS** y confirma. Windows pide autorización de administrador. **Restaurar configuración** recupera la configuración original.
+
+Las pruebas nunca cambian la configuración del sistema.
+
 ## 中文快速开始
 
-首次启动按 Windows 显示语言选择界面语言，可在窗口右上角随时切换。选择保存在 `%LOCALAPPDATA%\DNSScout\settings.json`。
+首次启动按 Windows 显示语言选择界面语言，可在窗口右上角随时切换简体中文、English、Español（西班牙语已加入源码，将随下一个 Windows 发布版提供）。选择保存在 `%LOCALAPPDATA%\DNSScout\settings.json`。
 
 ![DNS Scout 界面](docs/preview.png)
 

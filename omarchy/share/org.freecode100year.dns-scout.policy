@@ -6,9 +6,11 @@
   <vendor_url>https://github.com/Freecode100Year/dns-scout</vendor_url>
   <action id="org.freecode100year.dns-scout.apply">
     <description>Change the system DNS servers</description>
+    <description xml:lang="es">Cambiar los servidores DNS del sistema</description>
     <description xml:lang="zh_CN">更改系统 DNS 服务器</description>
     <description xml:lang="zh_TW">變更系統 DNS 伺服器</description>
     <message>DNS Scout needs your password to change the system DNS servers</message>
+    <message xml:lang="es">DNS Scout necesita tu contraseña para cambiar los servidores DNS del sistema</message>
     <message xml:lang="zh_CN">DNS Scout 需要你的密码来更改系统 DNS 服务器</message>
     <message xml:lang="zh_TW">DNS Scout 需要你的密碼來變更系統 DNS 伺服器</message>
     <icon_name>dns-scout</icon_name>

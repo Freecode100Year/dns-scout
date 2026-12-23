@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 # The helper has to be root's own, so the app installs system-wide only.
 set(CMAKE_INSTALL_PREFIX /usr CACHE PATH "Install prefix")
-project(dns-scout VERSION 1.1.0 LANGUAGES CXX)
+project(dns-scout VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -20,10 +20,12 @@ class Translator : public QTranslator {
 
 public:
     explicit Translator(const QString &languageFile = {}, const QString &catalogDirectory = ":/i18n",
-                        QObject *parent = nullptr);
+                        QObject *parent = nullptr, const QString &choiceFile = {});
     ~Translator() override;
 
     QString language() const;
+    // Picks a language for this app alone, over Omarchy's, and remembers it.
+    Q_INVOKABLE void choose(const QString &language);
     bool isEmpty() const override;
     QString translate(const char *context, const char *sourceText, const char *disambiguation = nullptr,
                       int n = -1) const override;
@@ -40,6 +42,9 @@ private:
 
     QString m_languageFile;
     QString m_catalogDirectory;
+    // Holds the app's own language; without one, Omarchy's is followed.
+    QString m_choiceFile;
+    QString m_choice;
     // A translation, and the language whose catalog it came from, so a
     // counted string falling back to English takes English plural rules.
     struct Entry {

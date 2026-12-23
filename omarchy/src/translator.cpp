@@ -9,16 +9,38 @@
 #include <QJsonObject>
 #include <QLocale>
 #include <QRegularExpression>
+#include <QSaveFile>
 
-Translator::Translator(const QString &languageFile, const QString &catalogDirectory, QObject *parent)
+Translator::Translator(const QString &languageFile, const QString &catalogDirectory, QObject *parent,
+                       const QString &choiceFile)
     : QTranslator(parent),
       m_languageFile(languageFile.isEmpty() ? QDir::homePath() + "/.config/omarchy/language" : languageFile),
-      m_catalogDirectory(catalogDirectory) {
+      m_catalogDirectory(catalogDirectory),
+      m_choiceFile(choiceFile) {
+    if (!m_choiceFile.isEmpty() && QFile::exists(m_choiceFile)) {
+        const QString saved = readLanguage(m_choiceFile);
+        if (QFile::exists(m_catalogDirectory + "/" + saved + ".json"))
+            m_choice = saved;
+    }
     m_debounce.setSingleShot(true);
     m_debounce.setInterval(80);
     connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] { m_debounce.start(); });
     connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, [this] { m_debounce.start(); });
     connect(&m_debounce, &QTimer::timeout, this, &Translator::reload);
+    reload();
+}
+
+void Translator::choose(const QString &language) {
+    if (!QFile::exists(m_catalogDirectory + "/" + language + ".json"))
+        return;
+    m_choice = language;
+    if (!m_choiceFile.isEmpty() && QDir().mkpath(QFileInfo(m_choiceFile).absolutePath())) {
+        const QByteArray line = language.toUtf8() + "\n";
+        QSaveFile file(m_choiceFile);
+        file.setDirectWriteFallback(false);
+        if (!file.open(QIODevice::WriteOnly) || file.write(line) != line.size() || !file.commit())
+            qWarning("Couldn't save the language: %s", qPrintable(file.errorString()));
+    }
     reload();
 }
 
@@ -129,7 +151,7 @@ void Translator::reload() {
         m_watcher.addPath(m_languageFile);
 
     // Catalogs are compiled in, so only a different language needs a reload.
-    const QString language = readLanguage(m_languageFile);
+    const QString language = m_choice.isEmpty() ? readLanguage(m_languageFile) : m_choice;
     if (language == this->language())
         return;
 

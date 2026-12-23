@@ -189,7 +189,7 @@ class App:
             self.status.set(localize_error(self.language, status_values['raw']))
         else:
             self.status.set(self.t(status_key, **status_values))
-        font = 'Segoe UI' if language == 'en' else 'Microsoft YaHei UI'
+        font = 'Microsoft YaHei UI' if language == 'zh-CN' else 'Segoe UI'
         self.style.configure('.', font=(font, 10))
         self.style.configure('Title.TLabel', font=(font, 24, 'bold'), foreground='#14355a')
         self.style.configure('Treeview.Heading', padding=8, font=(font, 10, 'bold'))

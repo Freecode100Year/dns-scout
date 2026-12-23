@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=DNS Scout
+Name[es]=DNS Scout
 Name[zh_CN]=DNS 优选
 Name[zh_TW]=DNS 優選
 Comment=Find the fastest public DNS in your country and use it
+Comment[es]=Encuentra y usa el DNS público más rápido de tu país
 Comment[zh_CN]=自动优选并应用所在国家最快的公共 DNS
 Comment[zh_TW]=自動優選並套用所在國家最快的公共 DNS
 Exec=dns-scout

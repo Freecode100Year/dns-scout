@@ -7,6 +7,7 @@ from pathlib import Path
 from scout.i18n import (
     REGIONS,
     MESSAGES,
+    SUPPORTED_LANGUAGES,
     format_message,
     load_language,
     localize_error,
@@ -18,12 +19,25 @@ from scout.i18n import (
 
 class LocalizationTests(unittest.TestCase):
     def test_catalogs_have_matching_keys_and_format_fields(self):
-        self.assertEqual(set(MESSAGES['zh-CN']), set(MESSAGES['en']))
+        self.assertEqual(set(MESSAGES), set(SUPPORTED_LANGUAGES))
         formatter = string.Formatter()
-        for key in MESSAGES['zh-CN']:
-            zh_fields = {field for _, field, _, _ in formatter.parse(MESSAGES['zh-CN'][key]) if field}
-            en_fields = {field for _, field, _, _ in formatter.parse(MESSAGES['en'][key]) if field}
-            self.assertEqual(zh_fields, en_fields, key)
+        for language, catalog in MESSAGES.items():
+            self.assertEqual(set(catalog), set(MESSAGES['zh-CN']), language)
+            for key, text in catalog.items():
+                expected = {field for _, field, _, _ in formatter.parse(MESSAGES['zh-CN'][key]) if field}
+                actual = {field for _, field, _, _ in formatter.parse(text) if field}
+                self.assertEqual(actual, expected, (language, key))
+
+    def test_spanish_is_detected_saved_and_formatted(self):
+        self.assertEqual(resolve_language(None, 'es_MX'), 'es')
+        self.assertEqual(resolve_language(None, 'Spanish_Spain'), 'es')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'settings.json'
+            save_language(path, 'es')
+            self.assertEqual(load_language(path, 'en_US'), 'es')
+        self.assertEqual(format_message('es', 'candidate_count', count=3), '3 candidatos')
+        self.assertEqual(region_labels('es')['japan'], 'Japón')
+        self.assertEqual(localize_error('es', '已取消'), 'Cancelado')
 
     def test_saved_language_overrides_system_language(self):
         self.assertEqual(resolve_language('en', 'zh_CN'), 'en')
@@ -49,7 +63,7 @@ class LocalizationTests(unittest.TestCase):
             path.write_text(json.dumps({'language': 'fr'}), encoding='utf-8')
             self.assertEqual(load_language(path, 'ja_JP'), 'zh-CN')
 
-    def test_every_region_has_two_labels_and_preserves_source_key(self):
+    def test_every_region_has_a_label_per_language_and_preserves_source_key(self):
         expected = {
             'global': '全球', 'fastest': '网站最快列表', 'china': '中国',
             'hongkong': '香港', 'taiwan': '台湾', 'japan': '日本',

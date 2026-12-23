@@ -21,6 +21,7 @@
   "Restore previous DNS": "恢復原設定",
   "Restoring the previous DNS…": "正在恢復原 DNS…",
   "Show or hide the shortcuts": "顯示或隱藏快速鍵",
+  "Switch language": "切換語言",
   "Testing the servers from this computer…": "正在本機測速…",
   "The previous DNS is back.": "已恢復原 DNS。",
   "This network answers DNS queries itself, so the times are for the network, not the servers.": "目前網路會攔截 DNS 查詢並自行回應，所示延遲屬於該網路，而非這些伺服器。",

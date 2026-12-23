@@ -4,6 +4,7 @@
         <file alias="ServerCard.qml">ServerCard.qml</file>
         <file alias="dns-scout.svg">../share/dns-scout.svg</file>
         <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/es.json">i18n/es.json</file>
         <file alias="i18n/zh-CN.json">i18n/zh-CN.json</file>
         <file alias="i18n/zh-TW.json">i18n/zh-TW.json</file>
         <file alias="nameservers.json">../data/nameservers.json</file>

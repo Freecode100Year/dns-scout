@@ -1,12 +1,13 @@
-# DNS 优选（Omarchy 版）/ DNS Scout for Omarchy
+# DNS 优选（Omarchy 版）
+
+**中文** · [English](README.en.md) · [Español](README.es.md)
 
 ![DNS 优选界面（示例数据）](screenshot.png)
 
 打开就自动完成：按本机 IP 识别所在国家 → 获取该国公共 DNS → 在本机测速 → 应用最快的 2 个 IPv4 DNS，
 外加 Google 公共 IPv6 DNS。界面显示每个 DNS 的延迟（ms），点「重新优选」再来一次，每次优选完都自动应用。
 
-*Finds your country from your IP, times that country's public DNS servers from your computer, and applies the
-two fastest over IPv4 plus Google's public IPv6 pair. English and Chinese (Simplified and Traditional).*
+界面右上角可切换 **中文 / English / Español**，立即生效并记住选择；第一次打开跟随 Omarchy 的系统语言。
 
 ## 安装
 
@@ -30,6 +31,7 @@ two fastest over IPv4 plus Google's public IPv6 pair. English and Chinese (Simpl
 | --- | --- |
 | Space | 重新优选 |
 | R | 恢复原设置 |
+| L | 切换语言 |
 | ? | 显示或隐藏快捷键 |
 | Q | 退出 |
 
@@ -65,9 +67,14 @@ two fastest over IPv4 plus Google's public IPv6 pair. English and Chinese (Simpl
     bin/test    # 构建并离屏运行全部测试，不改动系统 DNS
     bin/update-nameservers  # 重新下载全球 DNS 列表到 data/nameservers.json
 
-C++ / Qt Quick，跟随 Omarchy 的主题与语言。MIT 许可。
+C++ / Qt Quick，跟随 Omarchy 的主题。MIT 许可。
 
 ## 更新记录
+
+### 1.2.0
+
+- 可在界面上切换中文、英文、西班牙语，并记住选择。
+- 说明文档提供三种语言。
 
 ### 1.1.0
 

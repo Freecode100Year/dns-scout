@@ -21,6 +21,7 @@
   "Restore previous DNS": "恢复原设置",
   "Restoring the previous DNS…": "正在恢复原 DNS…",
   "Show or hide the shortcuts": "显示或隐藏快捷键",
+  "Switch language": "切换语言",
   "Testing the servers from this computer…": "正在本机测速…",
   "The previous DNS is back.": "已恢复原 DNS。",
   "This network answers DNS queries itself, so the times are for the network, not the servers.": "当前网络会劫持 DNS 查询并自行应答，所示延迟属于该网络，而非这些服务器。",

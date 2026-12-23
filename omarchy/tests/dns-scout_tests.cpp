@@ -426,6 +426,26 @@ private slots:
         QTRY_COMPARE(translator.translate("Main", "Save"), QString("Gem"));
     }
 
+    void aLanguagePickedInTheAppWinsAndIsRemembered() {
+        QTemporaryDir dir;
+        const QString desktop = dir.path() + "/language", own = dir.path() + "/config/language";
+        QVERIFY(write(desktop, "zh-CN\n"));
+        {
+            Translator translator(desktop, ":/i18n", nullptr, own);
+            QCOMPARE(translator.language(), QString("zh-CN"));
+            QVERIFY(!QFile::exists(own));
+            translator.choose("nonsense");
+            QCOMPARE(translator.language(), QString("zh-CN"));
+            translator.choose("es");
+            QCOMPARE(translator.translate("Main", "Quit"), QString("Salir"));
+        }
+        Translator again(desktop, ":/i18n", nullptr, own);
+        QCOMPARE(again.language(), QString("es"));
+        // A saved language the app doesn't have is as good as none.
+        QVERIFY(write(own, "xx\n"));
+        QCOMPARE(Translator(desktop, ":/i18n", nullptr, own).language(), QString("zh-CN"));
+    }
+
     void translatorPicksPluralForms() {
         QTemporaryDir dir;
         QVERIFY(write(dir.path() + "/language", "ru\n"));
@@ -801,6 +821,22 @@ private slots:
         QVERIFY(write(dir.path() + "/language", "zh-CN\n"));
         QTRY_COMPARE(button->property("text").toString(), QString("重新优选"));
         QCOMPARE(item(window->contentItem(), "country")->property("text").toString(), QString("美国"));
+
+        // The buttons switch it from the window, and L goes round all three.
+        for (const auto &[code, again, country] : {std::tuple("en", "Optimize again", "United States"),
+                                                   std::tuple("es", "Optimizar de nuevo", "Estados Unidos"),
+                                                   std::tuple("zh-CN", "重新优选", "美国")}) {
+            auto *pick = item(window->contentItem(), QString("language-") + code);
+            QVERIFY(pick);
+            QTest::mouseClick(window, Qt::LeftButton, {}, pick->mapToScene(pick->boundingRect().center()).toPoint());
+            QCOMPARE(button->property("text").toString(), QString(again));
+            QCOMPARE(item(window->contentItem(), "country")->property("text").toString(), QString(country));
+            QVERIFY(pick->property("current").toBool());
+        }
+        for (const char *code : {"en", "es", "zh-CN"}) {
+            QTest::keyClick(window, Qt::Key_L);
+            QCOMPARE(translator.language(), QString(code));
+        }
 
         QTest::keyClick(window, Qt::Key_R);
         QTRY_COMPARE(backend.stage(), Backend::Restored);
