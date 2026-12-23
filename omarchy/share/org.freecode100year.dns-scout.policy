@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>DNS Scout</vendor>
+  <vendor_url>https://github.com/Freecode100Year/dns-scout</vendor_url>
+  <action id="org.freecode100year.dns-scout.apply">
+    <description>Change the system DNS servers</description>
+    <description xml:lang="zh_CN">更改系统 DNS 服务器</description>
+    <description xml:lang="zh_TW">變更系統 DNS 伺服器</description>
+    <message>DNS Scout needs your password to change the system DNS servers</message>
+    <message xml:lang="zh_CN">DNS Scout 需要你的密码来更改系统 DNS 服务器</message>
+    <message xml:lang="zh_TW">DNS Scout 需要你的密碼來變更系統 DNS 伺服器</message>
+    <icon_name>dns-scout</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/dns-scout/dns-scout-apply</annotate>
+  </action>
+</policyconfig>

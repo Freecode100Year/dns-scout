@@ -1,0 +1,24 @@
+# Builds from this checkout: cd omarchy/packaging && makepkg -si
+pkgname=dns-scout
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Find the fastest public DNS in your country and use it'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Freecode100Year/dns-scout'
+license=('MIT')
+options=('!debug')
+depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'polkit' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'systemd')
+makedepends=('cmake' 'gcc' 'make')
+
+build() {
+  cmake -S "$startdir/.." -B "$srcdir/build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build" -j"$(nproc)"
+}
+
+check() {
+  ctest --test-dir "$srcdir/build" --output-on-failure --no-tests=error -j4
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

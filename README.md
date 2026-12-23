@@ -1,5 +1,10 @@
 # DNS Scout · DNS 优选 / DNS Optimizer
 
+| 系统 / System | 说明 / Guide |
+| --- | --- |
+| **Omarchy（Linux）** | 自动识别国家、优选并应用 DNS：[omarchy/README.md](omarchy/README.md) |
+| **Windows 11 x64** | 见下文 / See below |
+
 面向 **Windows 11 x64** 的简体中文 / English 免安装桌面工具。候选列表来自
 [publicdnsserver.com](https://publicdnsserver.com/)，排名由用户本机重新测量。
 
