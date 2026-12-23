@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QFile>
 #include <QHostAddress>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkReply>
@@ -27,14 +28,19 @@ QNetworkRequest request(const QUrl &url, int timeoutMs) {
     return request;
 }
 
+QJsonDocument readJson(const QString &path) {
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(file.readAll()) : QJsonDocument();
+}
+
 } // namespace
 
 Backend::Backend(const Config &config, QObject *parent) : QObject(parent), m_config(config) {
     // Gives QML the names of the stages and errors; the object itself is still
     // handed over as a context property.
     qmlRegisterUncreatableType<Backend>("DnsScout", 1, 0, "Backend", "made in main()");
-    if (m_config.cacheDirectory.isEmpty())
-        m_config.cacheDirectory = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    if (m_config.dataDirectory.isEmpty())
+        m_config.dataDirectory = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     if (m_config.options.references.isEmpty())
         m_config.options.references = Selector::publicReferences();
 
@@ -89,7 +95,7 @@ void Backend::optimize() {
         return;
     m_ipv4.clear();
     m_ipv6.clear();
-    m_tested = m_responding = 0;
+    m_tested = m_responding = m_added = 0;
     m_intercepted = m_listMissing = false;
     m_progress = 0;
     emit progressChanged();
@@ -145,32 +151,32 @@ void Backend::locate(int attempt) {
     });
 }
 
+// Only this country's list is asked for; every other country's stays as the
+// release has it.
 void Backend::fetchList() {
-    const QString code = m_countryCode.toLower();
-    QNetworkReply *reply = m_network.get(request(QUrl(m_config.list.arg(code)), 20000));
+    QNetworkReply *reply = m_network.get(request(QUrl(m_config.list.arg(m_countryCode.toLower())), 12000));
     connect(reply, &QNetworkReply::downloadProgress, reply, [reply](qint64 received) {
         if (received > largestList)
             reply->abort();
     });
-    connect(reply, &QNetworkReply::finished, this, [this, reply, code] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
-        const QString path = m_config.cacheDirectory + "/" + code + ".json";
-        QList<Selector::Candidate> candidates;
+        const QString path = m_config.dataDirectory + "/" + m_countryCode.toLower() + ".json";
+        QJsonArray saved = readJson(path).array();
+        QJsonArray known = Selector::mergeLists(readJson(m_config.bundled).object().value(m_countryCode).toArray(), saved);
         if (reply->error() == QNetworkReply::NoError) {
-            const QByteArray json = reply->readAll();
-            candidates = Selector::parseList(json, m_config.publicOnly);
-            if (!candidates.isEmpty() && QDir().mkpath(m_config.cacheDirectory)) {
+            const QJsonArray update = QJsonDocument::fromJson(reply->readAll()).array();
+            known = Selector::mergeLists(known, update, &m_added);
+            saved = Selector::mergeLists(saved, update);
+            if (!update.isEmpty() && QDir().mkpath(m_config.dataDirectory)) {
+                const QByteArray json = QJsonDocument(saved).toJson(QJsonDocument::Compact);
                 QSaveFile file(path);
+                file.setDirectWriteFallback(false);
                 if (file.open(QIODevice::WriteOnly) && file.write(json) == json.size())
                     file.commit();
             }
         }
-        if (candidates.isEmpty()) {
-            // The last list that came through is better than none.
-            QFile file(path);
-            if (file.open(QIODevice::ReadOnly))
-                candidates = Selector::parseList(file.readAll(), m_config.publicOnly);
-        }
+        const QList<Selector::Candidate> candidates = Selector::parseList(known, m_config.publicOnly);
         m_listMissing = candidates.isEmpty();
         test(candidates);
     });

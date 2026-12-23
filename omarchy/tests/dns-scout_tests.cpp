@@ -1,5 +1,6 @@
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalServer>
@@ -177,6 +178,10 @@ QString text(QQuickWindow *window, const QString &card, const QString &label) {
     return item(item(window->contentItem(), card), label)->property("text").toString();
 }
 
+QJsonArray parsed(const QByteArray &json) {
+    return QJsonDocument::fromJson(json).array();
+}
+
 // The reply a server would send to this query, NXDOMAIN without addresses.
 QByteArray reply(const QByteArray &query, const QList<quint32> &addresses) {
     QByteArray packet = query;
@@ -228,7 +233,7 @@ public:
             entries << "{\"ip\":\"127.0.0." + QByteArray::number(host) + "\",\"as_org\":\"Fake\",\"reliability\":1,\"error\":\"\"}";
         return "[" + entries.join(',') + "]";
     }
-    QList<Selector::Candidate> candidates() const { return Selector::parseList(list(), false); }
+    QList<Selector::Candidate> candidates() const { return Selector::parseList(parsed(list()), false); }
 
     Selector::Options options() const {
         Selector::Options options;
@@ -250,7 +255,8 @@ public:
         Backend::Config config;
         config.locators = {QUrl("file:///nowhere"), QUrl::fromLocalFile(directory + "/where")};
         config.list = "file://" + directory + "/%1.json";
-        config.cacheDirectory = directory + "/cache";
+        config.bundled = directory + "/bundled.json";
+        config.dataDirectory = directory + "/data";
         config.helper = {"bash", directory + "/helper"};
         config.appliedFile = directory + "/applied";
         config.publicOnly = false;
@@ -523,7 +529,7 @@ private slots:
     }
 
     void listsKeepReliablePublicIpv4() {
-        const auto found = Selector::parseList(R"([
+        const auto found = Selector::parseList(parsed(R"([
             {"ip":"9.9.9.9","as_org":"Quad9","reliability":1,"error":""},
             {"ip":"9.9.9.9","as_org":"Again","reliability":1,"error":""},
             {"ip":"8.8.8.8","as_org":"","name":"dns.google.","reliability":0.95,"error":""},
@@ -531,12 +537,67 @@ private slots:
             {"ip":"4.4.4.4","as_org":"Flaky","reliability":0.4,"error":""},
             {"ip":"4.2.2.2","as_org":"Broken","reliability":1,"error":"timeout"},
             {"ip":"2001:4860:4860::8888","as_org":"Google","reliability":1,"error":""},
-            {"ip":"--help","reliability":1,"error":""}])");
+            {"ip":"--help","reliability":1,"error":""}])"));
         QCOMPARE(found.size(), 2);
         QCOMPARE(found[0].ip, QString("9.9.9.9"));
         QCOMPARE(found[0].provider, QString("Quad9"));
         QCOMPARE(found[1].provider, QString("dns.google."));
-        QVERIFY(Selector::parseList("<html>").isEmpty());
+        QVERIFY(Selector::parseList(parsed("<html>")).isEmpty());
+    }
+
+    void updatesOnlyAddToAList() {
+        const QJsonArray older = parsed(R"([{"ip":"9.9.9.9","reliability":0.5},{"ip":"8.8.8.8","reliability":1}])");
+        const QJsonArray newer = parsed(R"([{"ip":"9.9.9.9","reliability":1},{"ip":"1.1.1.1","reliability":1},{"ip":"nonsense"}])");
+        int added = -1;
+        const QJsonArray merged = Selector::mergeLists(older, newer, &added);
+        QCOMPARE(added, 1);
+        QCOMPARE(merged.size(), 3);
+        QCOMPARE(merged[0].toObject().value("reliability").toDouble(), 1.0);
+        QCOMPARE(merged[1].toObject().value("ip").toString(), QString("8.8.8.8"));
+        QCOMPARE(merged[2].toObject().value("ip").toString(), QString("1.1.1.1"));
+    }
+
+    void theBundleCoversTheWorld() {
+        QFile file(":/nameservers.json");
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        const QJsonObject countries = QJsonDocument::fromJson(file.readAll()).object();
+        QVERIFY(countries.size() > 100);
+        int servers = 0;
+        for (const QJsonValue &country : countries)
+            servers += int(country.toArray().size());
+        QVERIFY(servers > 5000);
+        for (const char *code : {"US", "CN", "JP", "DE"})
+            QVERIFY2(Selector::parseList(countries.value(QLatin1String(code)).toArray()).size() >= 10, code);
+    }
+
+    void theBundleServesOfflineAndUpdatesStay() {
+        FakeDns dns;
+        QVERIFY(dns.start());
+        QTemporaryDir dir;
+        const auto config = dns.config(dir.path());
+        // Offline with a release that knows this country and another.
+        QVERIFY(QFile::remove(dir.path() + "/us.json"));
+        QVERIFY(write(dir.path() + "/bundled.json", R"({"DE":[{"ip":"127.0.0.7","reliability":1}],
+            "US":[{"ip":"127.0.0.2","reliability":1},{"ip":"127.0.0.7","reliability":1}]})"));
+        Backend offline(config);
+        offline.optimize();
+        QTRY_COMPARE_WITH_TIMEOUT(offline.stage(), Backend::Applied, 20000);
+        QCOMPARE(offline.ipv4()[0].toMap().value("ip").toString(), QString("127.0.0.2"));
+        QCOMPARE(offline.added(), 0);
+
+        // Online the country gains a server, which is there offline afterwards.
+        QVERIFY(write(dir.path() + "/us.json", R"([{"ip":"127.0.0.3","reliability":1},{"ip":"127.0.0.2","reliability":1}])"));
+        Backend online(config);
+        online.optimize();
+        QTRY_COMPARE_WITH_TIMEOUT(online.stage(), Backend::Applied, 20000);
+        QCOMPARE(online.added(), 1);
+        QCOMPARE(QDir(dir.path() + "/data").entryList(QDir::Files), QStringList{"us.json"});
+        QVERIFY(QFile::remove(dir.path() + "/us.json"));
+        Backend after(config);
+        after.optimize();
+        QTRY_COMPARE_WITH_TIMEOUT(after.stage(), Backend::Applied, 20000);
+        QCOMPARE(after.ipv4()[0].toMap().value("ip").toString(), QString("127.0.0.3"));
+        QCOMPARE(after.added(), 0);
     }
 
     void locationsAreRead() {
@@ -604,7 +665,7 @@ private slots:
         repeat.optimize();
         QTRY_COMPARE_WITH_TIMEOUT(repeat.stage(), Backend::Applied, 20000);
         QVERIFY(QFile::remove(dir.path() + "/us.json"));
-        QVERIFY(QFile::remove(dir.path() + "/cache/us.json"));
+        QVERIFY(QFile::remove(dir.path() + "/data/us.json"));
         repeat.optimize();
         QTRY_COMPARE_WITH_TIMEOUT(repeat.stage(), Backend::Applied, 20000);
         QVERIFY(!repeat.listMissing());

@@ -1,5 +1,6 @@
 {
   "%1 ms": "%1 ms",
+  "%1 new addresses were added to the list.": "%1 new addresses were added to the list.",
   "%1 servers tested, %2 answered.": "%1 servers tested, %2 answered.",
   "Applied. This computer now uses the DNS above.": "Applied. This computer now uses the DNS above.",
   "Applying the fastest DNS…": "Applying the fastest DNS…",
@@ -8,12 +9,12 @@
   "DNS Scout": "DNS Scout",
   "Fewer than two servers passed the test, so nothing was changed.": "Fewer than two servers passed the test, so nothing was changed.",
   "Finding your country…": "Finding your country…",
-  "Getting the public DNS servers…": "Getting the public DNS servers…",
   "IPv4 alternate": "IPv4 alternate",
   "IPv4 preferred": "IPv4 preferred",
   "IPv6 alternate": "IPv6 alternate",
   "IPv6 preferred": "IPv6 preferred",
   "No reply": "No reply",
+  "No servers are listed for this country, so well-known global servers were compared.": "No servers are listed for this country, so well-known global servers were compared.",
   "Optimize again": "Optimize again",
   "Permission wasn't given, so the DNS is unchanged.": "Permission wasn't given, so the DNS is unchanged.",
   "Quit": "Quit",
@@ -21,8 +22,8 @@
   "Restoring the previous DNS…": "Restoring the previous DNS…",
   "Show or hide the shortcuts": "Show or hide the shortcuts",
   "Testing the servers from this computer…": "Testing the servers from this computer…",
-  "The country's list wasn't available, so well-known global servers were compared.": "The country's list wasn't available, so well-known global servers were compared.",
   "The previous DNS is back.": "The previous DNS is back.",
   "This network answers DNS queries itself, so the times are for the network, not the servers.": "This network answers DNS queries itself, so the times are for the network, not the servers.",
+  "Updating your country's DNS list…": "Updating your country's DNS list…",
   "Your IP: %1": "Your IP: %1"
 }

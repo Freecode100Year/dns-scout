@@ -1,5 +1,6 @@
 {
   "%1 ms": "%1 ms",
+  "%1 new addresses were added to the list.": "清單新增 %1 個 IP。",
   "%1 servers tested, %2 answered.": "已測試 %1 個伺服器，%2 個有回應。",
   "Applied. This computer now uses the DNS above.": "已自動套用，本機正在使用以上 DNS。",
   "Applying the fastest DNS…": "正在套用最快的 DNS…",
@@ -8,12 +9,12 @@
   "DNS Scout": "DNS 優選",
   "Fewer than two servers passed the test, so nothing was changed.": "通過測試的伺服器不足兩個，未作任何變更。",
   "Finding your country…": "正在識別所在國家…",
-  "Getting the public DNS servers…": "正在取得公共 DNS 清單…",
   "IPv4 alternate": "IPv4 備用",
   "IPv4 preferred": "IPv4 首選",
   "IPv6 alternate": "IPv6 備用",
   "IPv6 preferred": "IPv6 首選",
   "No reply": "無回應",
+  "No servers are listed for this country, so well-known global servers were compared.": "清單中沒有該國的伺服器，已改為比較知名的全球公共 DNS。",
   "Optimize again": "重新優選",
   "Permission wasn't given, so the DNS is unchanged.": "未獲得授權，DNS 保持不變。",
   "Quit": "結束",
@@ -21,8 +22,8 @@
   "Restoring the previous DNS…": "正在恢復原 DNS…",
   "Show or hide the shortcuts": "顯示或隱藏快速鍵",
   "Testing the servers from this computer…": "正在本機測速…",
-  "The country's list wasn't available, so well-known global servers were compared.": "未能取得該國清單，已改為比較知名的全球公共 DNS。",
   "The previous DNS is back.": "已恢復原 DNS。",
   "This network answers DNS queries itself, so the times are for the network, not the servers.": "目前網路會攔截 DNS 查詢並自行回應，所示延遲屬於該網路，而非這些伺服器。",
+  "Updating your country's DNS list…": "正在更新所在國 DNS 清單…",
   "Your IP: %1": "本機 IP：%1"
 }

@@ -3,8 +3,8 @@
 #include "dnsprobe.h"
 
 #include <QHostAddress>
+#include <QHash>
 #include <QJsonArray>
-#include <QJsonDocument>
 #include <QJsonObject>
 #include <QRandomGenerator>
 #include <QSet>
@@ -37,10 +37,33 @@ QList<Reference> publicReferences() {
             {"dns.quad9.net", {address("9.9.9.9"), address("149.112.112.112")}}};
 }
 
-QList<Candidate> parseList(const QByteArray &json, bool publicOnly) {
+QJsonArray mergeLists(const QJsonArray &older, const QJsonArray &newer, int *added) {
+    QJsonArray merged = older;
+    QHash<QString, qsizetype> places;
+    for (qsizetype i = 0; i < merged.size(); ++i)
+        places.insert(QHostAddress(merged[i].toObject().value("ip").toString()).toString(), i);
+    int count = 0;
+    for (const QJsonValue &entry : newer) {
+        const QHostAddress ip(entry.toObject().value("ip").toString());
+        if (ip.isNull())
+            continue;
+        if (const auto place = places.constFind(ip.toString()); place != places.constEnd()) {
+            merged[*place] = entry;
+        } else {
+            places.insert(ip.toString(), merged.size());
+            merged.append(entry);
+            ++count;
+        }
+    }
+    if (added)
+        *added = count;
+    return merged;
+}
+
+QList<Candidate> parseList(const QJsonArray &list, bool publicOnly) {
     QList<Candidate> found;
     QSet<QString> seen;
-    for (const QJsonValue &value : QJsonDocument::fromJson(json).array()) {
+    for (const QJsonValue &value : list) {
         const QJsonObject entry = value.toObject();
         const QHostAddress ip(entry.value("ip").toString());
         if (ip.protocol() != QAbstractSocket::IPv4Protocol || (publicOnly && (!ip.isGlobal() || ip.isPrivateUse()))

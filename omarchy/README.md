@@ -36,7 +36,9 @@ two fastest over IPv4 plus Google's public IPv6 pair. English and Chinese (Simpl
 ## 怎么选
 
 1. 国家：依次询问 Cloudflare、country.is、ipwho.is，哪个先答用哪个。使用 VPN 时识别到的是 VPN 出口所在国家。
-2. 列表：[public-dns.info](https://public-dns.info/) 上该国可靠度不低于 90% 的 IPv4 服务器，并保存一份供离线使用。
+2. 列表：[public-dns.info](https://public-dns.info/) 收录的全球公共 DNS 已全部内置（9033 个 IP，155 个国家/地区代码）。
+   联网时只更新所在国的列表：新 IP 加入，已有的不删除，存放在 `~/.local/share/dns-scout/`。该网站无法访问时直接用内置列表。
+   参与测速的是其中可靠度不低于 90% 的 IPv4 服务器。
 3. 测速：先给每台发一次查询，最快的 80 台再测 3 次，前 16 台各测 12 次，取中位数，成功率须达到 90%。
 4. 防劫持：给不存在的域名编造地址，或伪造已知域名结果的服务器一律淘汰，再快也不用。
 5. 该国可用服务器太少时，用 Cloudflare、Google、Quad9、OpenDNS、AliDNS、DNSPod 补足。
@@ -61,10 +63,17 @@ two fastest over IPv4 plus Google's public IPv6 pair. English and Chinese (Simpl
 
     bin/build   # 构建
     bin/test    # 构建并离屏运行全部测试，不改动系统 DNS
+    bin/update-nameservers  # 重新下载全球 DNS 列表到 data/nameservers.json
 
 C++ / Qt Quick，跟随 Omarchy 的主题与语言。MIT 许可。
 
 ## 更新记录
+
+### 1.1.0
+
+- 内置全球公共 DNS 列表，共 9033 个 IP（`data/nameservers.json`）。
+- 联网时只更新所在国的列表，只增加 IP，不删除已有的。
+- 界面显示本次新增的 IP 数。
 
 ### 1.0.0
 

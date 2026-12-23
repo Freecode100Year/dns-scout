@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+# Downloads every public DNS server public-dns.info knows, in all countries,
+# into data/nameservers.json, which is compiled into the app. Run it before a
+# release; the app itself only ever refreshes the country it is in.
+#
+# Usage: bin/update-nameservers [<already downloaded nameservers-all.json>]
+import ipaddress
+import json
+import pathlib
+import sys
+import urllib.request
+
+URL = "https://public-dns.info/nameservers-all.json"
+target = pathlib.Path(__file__).resolve().parent.parent / "data" / "nameservers.json"
+
+if len(sys.argv) > 1:
+    raw = pathlib.Path(sys.argv[1]).read_bytes()
+else:
+    request = urllib.request.Request(URL, headers={"User-Agent": "dns-scout"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        raw = response.read()
+
+countries = {}
+for entry in json.loads(raw):
+    server = {
+        "ip": str(ipaddress.ip_address(entry["ip"])),
+        "as_org": entry.get("as_org") or entry.get("name") or "",
+        "reliability": round(entry.get("reliability") or 0, 3),
+    }
+    if entry.get("error"):
+        server["error"] = entry["error"]
+    # ZZ is the code for an unknown country.
+    countries.setdefault(entry.get("country_id") or "ZZ", {})[server["ip"]] = server
+
+total = sum(map(len, countries.values()))
+if total < 5000:
+    sys.exit(f"only {total} servers came back, so {target.name} is unchanged")
+
+# One server to a line, in a fixed order, so an update reads well as a diff.
+lines = []
+for code in sorted(countries):
+    servers = sorted(countries[code].values(), key=lambda s: (":" in s["ip"], int(ipaddress.ip_address(s["ip"]))))
+    rows = ",\n".join(json.dumps(s, ensure_ascii=False, separators=(",", ":")) for s in servers)
+    lines.append(f'"{code}":[\n{rows}\n]')
+target.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+print(f"{total} servers in {len(countries)} countries")

@@ -14,7 +14,7 @@
 
 #include <memory>
 
-// One run, start to finish: find the country, get its public DNS servers, time
+// One run, start to finish: find the country, update its public DNS servers, time
 // them here, and hand the winners to the privileged helper. Texts are left to
 // QML, which gets a stage and an error to put into words.
 class Backend : public QObject {
@@ -31,6 +31,7 @@ class Backend : public QObject {
     Q_PROPERTY(int tested READ tested NOTIFY changed)
     Q_PROPERTY(int responding READ responding NOTIFY changed)
     Q_PROPERTY(bool intercepted READ intercepted NOTIFY changed)
+    Q_PROPERTY(int added READ added NOTIFY changed)
     Q_PROPERTY(bool listMissing READ listMissing NOTIFY changed)
     Q_PROPERTY(bool restorable READ restorable NOTIFY changed)
 
@@ -46,7 +47,10 @@ public:
                              QUrl("https://ipwho.is/")};
         // %1 is the country code in lowercase.
         QString list = "https://public-dns.info/nameserver/%1.json";
-        QString cacheDirectory;
+        // Every country's servers as of the release: {"US": [entry, ...], ...}.
+        QString bundled = ":/nameservers.json";
+        // Where a country's own updates are kept between runs.
+        QString dataDirectory;
         // The helper with whatever gets it root; empty works that out itself.
         QStringList helper;
         QString appliedFile = "/etc/systemd/resolved.conf.d/90-dns-scout.conf";
@@ -69,6 +73,7 @@ public:
     int tested() const { return m_tested; }
     int responding() const { return m_responding; }
     bool intercepted() const { return m_intercepted; }
+    int added() const { return m_added; }
     bool listMissing() const { return m_listMissing; }
     bool restorable() const;
 
@@ -111,6 +116,7 @@ private:
     int m_tested = 0;
     int m_responding = 0;
     bool m_intercepted = false;
+    int m_added = 0; // Addresses the last update brought that weren't known.
     bool m_listMissing = false;
     bool m_sample = false;
     // The best of the last full test, and the address it was made from. From

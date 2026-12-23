@@ -25,7 +25,7 @@ ApplicationWindow {
         translator.language;
         switch (backend.stage) {
         case Backend.Locating: return qsTr("Finding your country…");
-        case Backend.Listing: return qsTr("Getting the public DNS servers…");
+        case Backend.Listing: return qsTr("Updating your country's DNS list…");
         case Backend.Testing: return qsTr("Testing the servers from this computer…");
         case Backend.Applying: return qsTr("Applying the fastest DNS…");
         case Backend.Applied: return qsTr("Applied. This computer now uses the DNS above.");
@@ -50,8 +50,10 @@ ApplicationWindow {
             return "";
         const lines = [qsTr("%1 servers tested, %2 answered.").arg(backend.tested.toLocaleString(Qt.locale(), "f", 0))
                                                          .arg(backend.responding.toLocaleString(Qt.locale(), "f", 0))];
+        if (backend.added > 0)
+            lines.push(qsTr("%1 new addresses were added to the list.").arg(backend.added.toLocaleString(Qt.locale(), "f", 0)));
         if (backend.listMissing)
-            lines.push(qsTr("The country's list wasn't available, so well-known global servers were compared."));
+            lines.push(qsTr("No servers are listed for this country, so well-known global servers were compared."));
         if (backend.intercepted)
             lines.push(qsTr("This network answers DNS queries itself, so the times are for the network, not the servers."));
         return lines.join(" ");

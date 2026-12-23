@@ -1,6 +1,6 @@
 # Builds from this checkout: cd omarchy/packaging && makepkg -si
 pkgname=dns-scout
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Find the fastest public DNS in your country and use it'
 arch=('x86_64' 'aarch64')

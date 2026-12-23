@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QJsonArray>
 #include <QList>
 #include <QString>
 
@@ -58,8 +59,11 @@ struct Options {
 QList<Candidate> reserves();
 QList<Candidate> googleIpv6();
 QList<Reference> publicReferences();
-// Reads public-dns.info's list for a country: reliable public IPv4 resolvers.
-QList<Candidate> parseList(const QByteArray &json, bool publicOnly = true);
+// The reliable public IPv4 resolvers in a list of public-dns.info's entries.
+QList<Candidate> parseList(const QJsonArray &list, bool publicOnly = true);
+// Adds a newer list to an older one. Nothing is dropped: an address in both
+// takes its newer entry, and `added` counts those only the newer one has.
+QJsonArray mergeLists(const QJsonArray &older, const QJsonArray &newer, int *added = nullptr);
 bool faster(const Measured &a, const Measured &b);
 
 Outcome run(const QList<Candidate> &country, const Options &options, const std::atomic_bool &cancel,
