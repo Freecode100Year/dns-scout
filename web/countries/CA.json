@@ -1,0 +1,19 @@
+[
+{"ip": "76.76.2.34", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.2.36", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.2.37", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.2.44", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.10.34", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.10.36", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.10.37", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "76.76.10.155", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "199.166.6.2", "name": "Execulink Telecom Inc.", "kind": "refused"},
+{"ip": "2001:470:1f15:b80::53", "name": "Hurricane Electric LLC", "kind": "refused"},
+{"ip": "2606:1a40::34", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2606:1a40::36", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2606:1a40::37", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2606:1a40:1::34", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2606:1a40:1::36", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2606:1a40:1::37", "name": "CONTROLD INC.", "kind": "refused"},
+{"ip": "2620:10a:80bb::20", "name": "CIRA Canadian Internet Registration Authority Autorit Canadienne pour les enregistrements In", "kind": "cert"}
+]

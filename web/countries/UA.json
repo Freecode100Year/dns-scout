@@ -1,0 +1,11 @@
+[
+{"ip": "37.57.89.217", "name": "Content Delivery Network Ltd", "kind": "refused"},
+{"ip": "62.140.239.1", "name": "LLC trc Fiord", "kind": "refused"},
+{"ip": "62.149.23.91", "name": "1 Cloud Lab s.r.o.", "kind": "cert"},
+{"ip": "77.222.155.35", "name": "Private Joint Stock Company datagroup", "kind": "refused"},
+{"ip": "95.67.115.168", "name": "Cosmonova LLC", "kind": "refused"},
+{"ip": "176.104.57.223", "name": "UnderNet LLC", "kind": "refused"},
+{"ip": "185.117.243.18", "name": "Inter-Telecom LLC", "kind": "refused"},
+{"ip": "194.44.139.88", "name": "LLC Eksintech", "kind": "refused"},
+{"ip": "195.211.85.70", "name": "Ie Khoma Yury Romanovich", "kind": "refused"}
+]

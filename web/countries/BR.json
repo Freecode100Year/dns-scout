@@ -1,0 +1,13 @@
+[
+{"ip": "45.228.32.139", "name": "ACB Fibra", "kind": "refused"},
+{"ip": "138.219.50.74", "name": "UNI TELECOM LTDA", "kind": "refused"},
+{"ip": "168.195.135.67", "name": "DELTA FIBRA", "kind": "refused"},
+{"ip": "168.195.135.71", "name": "DELTA FIBRA", "kind": "refused"},
+{"ip": "170.246.105.242", "name": "NOVA TELECOM LTDA", "kind": "refused"},
+{"ip": "177.131.18.34", "name": "Compuservice Empreendimentos Ltda", "kind": "refused"},
+{"ip": "179.106.172.42", "name": "Henet Telecomunicacoes Ltda", "kind": "refused"},
+{"ip": "179.106.172.47", "name": "Henet Telecomunicacoes Ltda", "kind": "refused"},
+{"ip": "190.89.8.146", "name": "FULLNET CE", "kind": "refused"},
+{"ip": "190.89.22.77", "name": "RDS TECNOLOGIA-ME", "kind": "refused"},
+{"ip": "191.5.179.151", "name": "Chapeco Tecnologia em Telecomunicacoes Ltda.", "kind": "refused"}
+]

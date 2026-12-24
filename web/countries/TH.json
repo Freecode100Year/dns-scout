@@ -1,0 +1,11 @@
+[
+{"ip": "58.136.155.82", "name": "AIS Fibre", "kind": "refused"},
+{"ip": "103.164.85.141", "name": "NJ Network Company Limited 96/26", "kind": "cert"},
+{"ip": "118.173.197.174", "name": "TOT Public Company Limited", "kind": "cert"},
+{"ip": "161.200.96.9", "name": "Chulalongkorn University", "kind": "refused"},
+{"ip": "202.29.33.51", "name": "university network ,Nakornsitammarat, Thailand", "kind": "refused"},
+{"ip": "202.44.52.1", "name": "Internet Service Provider", "kind": "refused"},
+{"ip": "202.129.206.237", "name": "NIPA TECHNOLOGY CO., LTD", "kind": "cert"},
+{"ip": "203.150.197.136", "name": "Internet Thailand Company Limited", "kind": "cert"},
+{"ip": "203.154.177.8", "name": "Internet Thailand Company Limited", "kind": "refused"}
+]

@@ -1,0 +1,10 @@
+[
+{"ip": "82.223.43.222", "name": "IONOS SE", "kind": "cert"},
+{"ip": "84.232.73.171", "name": "Aire Networks Del Mediterraneo Sl Unipersonal", "kind": "cert"},
+{"ip": "90.160.105.117", "name": "Orange Espagne SA", "kind": "refused"},
+{"ip": "91.117.227.187", "name": "R Cable y Telecable Telecomunicaciones, S.A.U.", "kind": "refused"},
+{"ip": "91.126.187.228", "name": "Adamo Telecom Iberia S.A.", "kind": "cert"},
+{"ip": "212.230.255.1", "name": "XFERA Moviles S.A.", "kind": "refused"},
+{"ip": "212.230.255.129", "name": "XFERA Moviles S.A.", "kind": "refused"},
+{"ip": "213.201.78.48", "name": "Vodafone Ono, S.A.", "kind": "cert"}
+]

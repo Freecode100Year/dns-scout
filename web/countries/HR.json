@@ -1,0 +1,10 @@
+[
+{"ip": "85.114.45.74", "name": "Telemach Hrvatska d.o.o.", "kind": "refused"},
+{"ip": "85.114.61.206", "name": "Telemach Hrvatska d.o.o.", "kind": "refused"},
+{"ip": "86.32.3.225", "name": "Telemach Hrvatska d.o.o.", "kind": "cert"},
+{"ip": "86.32.120.133", "name": "Telemach Hrvatska d.o.o.", "kind": "cert"},
+{"ip": "86.32.120.134", "name": "Telemach Hrvatska d.o.o.", "kind": "cert"},
+{"ip": "86.32.120.135", "name": "Telemach Hrvatska d.o.o.", "kind": "cert"},
+{"ip": "95.168.101.222", "name": "A1 Hrvatska d.o.o.", "kind": "cert"},
+{"ip": "212.92.200.165", "name": "A1 Hrvatska d.o.o.", "kind": "refused"}
+]

@@ -1,0 +1,13 @@
+[
+{"ip": "13.76.130.172", "name": "Microsoft Corporation", "kind": "cert"},
+{"ip": "45.77.32.7", "name": "The Constant Company, LLC", "kind": "cert"},
+{"ip": "45.77.39.17", "name": "The Constant Company, LLC", "kind": "refused"},
+{"ip": "97.74.86.124", "name": "GoDaddy.com, LLC", "kind": "cert"},
+{"ip": "103.86.99.100", "name": "PacketHub S.A.", "kind": "cert"},
+{"ip": "118.201.56.26", "name": "SingNet", "kind": "refused"},
+{"ip": "139.162.23.11", "name": "Akamai Connected Cloud", "kind": "refused"},
+{"ip": "139.162.25.221", "name": "Akamai Connected Cloud", "kind": "refused"},
+{"ip": "172.104.57.181", "name": "Akamai Connected Cloud", "kind": "refused"},
+{"ip": "172.236.150.140", "name": "Akamai Connected Cloud", "kind": "cert"},
+{"ip": "172.236.154.162", "name": "Akamai Connected Cloud", "kind": "cert"}
+]

@@ -1,0 +1,6 @@
+[
+{"ip": "84.255.255.191", "name": "T-2, d.o.o.", "kind": "refused"},
+{"ip": "89.212.52.44", "name": "T-2, d.o.o.", "kind": "refused"},
+{"ip": "193.95.221.141", "name": "Telekom Slovenije, d.d.", "kind": "refused"},
+{"ip": "194.249.67.20", "name": "ARNES", "kind": "cert"}
+]

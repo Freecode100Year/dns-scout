@@ -1,0 +1,10 @@
+[
+{"ip": "103.105.115.110", "name": "PT Terra Sigma Solusi", "kind": "cert"},
+{"ip": "103.106.219.121", "name": "PT. ARTHA LINTAS DATA MANDIRI", "kind": "refused"},
+{"ip": "103.144.146.19", "name": "PT.LEXXA DATA INDONUSA", "kind": "refused"},
+{"ip": "103.166.8.228", "name": "PT Akses Bersama Sedaya", "kind": "refused"},
+{"ip": "103.172.70.63", "name": "PT JARINGAN LINTAS ARTHA", "kind": "refused"},
+{"ip": "103.209.98.102", "name": "IAIN Surakarta", "kind": "refused"},
+{"ip": "103.247.22.70", "name": "WIFIAN ID", "kind": "refused"},
+{"ip": "114.6.46.153", "name": "INDOSAT Internet Network Provider", "kind": "refused"}
+]

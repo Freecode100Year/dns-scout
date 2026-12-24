@@ -1,0 +1,7 @@
+[
+{"ip": "46.140.74.229", "name": "Sunrise GmbH", "kind": "refused"},
+{"ip": "78.155.23.144", "name": "netplus.ch SA", "kind": "cert"},
+{"ip": "82.195.251.91", "name": "green.ch AG", "kind": "cert"},
+{"ip": "85.90.9.166", "name": "netplusFR SA", "kind": "cert"},
+{"ip": "141.195.95.131", "name": "Init7 (Switzerland) Ltd.", "kind": "refused"}
+]

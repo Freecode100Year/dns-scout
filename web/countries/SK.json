@@ -1,0 +1,11 @@
+[
+{"ip": "80.81.232.173", "name": "S.A. spol. s r.o.", "kind": "refused"},
+{"ip": "80.87.216.166", "name": "DSI DATA, a. s.", "kind": "refused"},
+{"ip": "87.197.113.62", "name": "Slovak Telekom, a.s.", "kind": "refused"},
+{"ip": "87.197.142.223", "name": "Slovak Telekom, a.s.", "kind": "refused"},
+{"ip": "87.197.147.1", "name": "Slovak Telekom, a.s.", "kind": "cert"},
+{"ip": "87.197.171.199", "name": "Slovak Telekom, a.s.", "kind": "refused"},
+{"ip": "92.245.30.25", "name": "Spoje, s.r.o.", "kind": "cert"},
+{"ip": "185.23.114.146", "name": "LEKOS, s.r.o.", "kind": "refused"},
+{"ip": "217.73.31.10", "name": "VNET a.s.", "kind": "refused"}
+]

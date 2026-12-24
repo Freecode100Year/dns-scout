@@ -1,0 +1,12 @@
+[
+{"ip": "77.65.117.250", "name": "INEA sp. z o.o.", "kind": "refused"},
+{"ip": "80.50.129.22", "name": "Orange Polska Spolka Akcyjna", "kind": "refused"},
+{"ip": "81.15.133.90", "name": "Exatel S.A.", "kind": "refused"},
+{"ip": "85.222.111.74", "name": "Play", "kind": "cert"},
+{"ip": "89.250.197.225", "name": "StarNet Telecom Sp. z o.o.", "kind": "refused"},
+{"ip": "91.189.27.242", "name": "Metro Internet Sp. z o.o.", "kind": "cert"},
+{"ip": "91.233.25.138", "name": "NETPOL Piotr Pruba", "kind": "cert"},
+{"ip": "93.159.141.38", "name": "Connected sp. z o. o.", "kind": "refused"},
+{"ip": "93.179.254.253", "name": "Play", "kind": "cert"},
+{"ip": "94.75.110.66", "name": "Play", "kind": "cert"}
+]

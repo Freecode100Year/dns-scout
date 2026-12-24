@@ -1,0 +1,10 @@
+[
+{"ip": "46.226.143.83", "name": "Information System Authority", "kind": "cert"},
+{"ip": "46.226.143.86", "name": "Information System Authority", "kind": "cert"},
+{"ip": "195.80.119.99", "name": "Information System Authority", "kind": "cert"},
+{"ip": "195.80.119.101", "name": "Information System Authority", "kind": "cert"},
+{"ip": "2a00:6a00:ad1:806::83", "name": "Information System Authority", "kind": "cert"},
+{"ip": "2a00:6a00:ad1:806::86", "name": "Information System Authority", "kind": "cert"},
+{"ip": "2a02:88:1:e:807::99", "name": "Information System Authority", "kind": "cert"},
+{"ip": "2a02:88:1:e:807::101", "name": "Information System Authority", "kind": "cert"}
+]

@@ -1,0 +1,6 @@
+[
+{"ip": "77.242.142.123", "name": "HAL Service SpA", "kind": "cert"},
+{"ip": "80.211.21.112", "name": "Aruba S.p.A.", "kind": "cert"},
+{"ip": "151.11.24.15", "name": "Wind Tre S.p.A.", "kind": "refused"},
+{"ip": "213.156.44.184", "name": "Fastweb", "kind": "cert"}
+]

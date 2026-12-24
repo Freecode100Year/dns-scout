@@ -1,0 +1,8 @@
+[
+{"ip": "31.97.191.57", "name": "Hostinger Operations UAB", "kind": "cert"},
+{"ip": "103.13.123.16", "name": "Exa Bytes Network Sdn.Bhd.", "kind": "cert"},
+{"ip": "103.26.170.103", "name": "Bigband Sdn Bhd", "kind": "refused"},
+{"ip": "117.53.152.76", "name": "Exa Bytes Network Sdn.Bhd.", "kind": "refused"},
+{"ip": "202.184.80.21", "name": "TIME dotCom Berhad No. 14, Jalan Majistret U1/26 Hicom Glenmarie Industrial Park 40150 Shah A", "kind": "cert"},
+{"ip": "2a02:4780:5e:310d::1", "name": "Hostinger Operations UAB", "kind": "cert"}
+]

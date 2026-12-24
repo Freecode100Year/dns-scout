@@ -1,0 +1,20 @@
+[
+{"ip": "41.0.170.154", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.99.247", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.114.42", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.114.186", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.184.40", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.184.125", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.184.151", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.184.250", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.190.210", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.234.37", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.234.129", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.240.123", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.23.240.216", "name": "Vodacom", "kind": "refused"},
+{"ip": "41.185.21.252", "name": "1 GRID (PTY) LTD", "kind": "cert"},
+{"ip": "102.218.156.112", "name": "Surf4Life Pty (LTD)", "kind": "cert"},
+{"ip": "105.243.179.28", "name": "Vodacom", "kind": "refused"},
+{"ip": "105.243.213.57", "name": "Vodacom", "kind": "refused"},
+{"ip": "105.244.179.225", "name": "Vodacom", "kind": "refused"}
+]

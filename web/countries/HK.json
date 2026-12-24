@@ -1,0 +1,15 @@
+[
+{"ip": "8.210.22.68", "name": "Alibaba (US) Technology Co., Ltd.", "kind": "refused"},
+{"ip": "8.212.10.42", "name": "Alibaba (US) Technology Co., Ltd.", "kind": "refused"},
+{"ip": "18.163.103.200", "name": "Amazon.com, Inc.", "kind": "refused"},
+{"ip": "42.200.91.189", "name": "HKT Limited", "kind": "cert"},
+{"ip": "47.57.147.61", "name": "Alibaba (US) Technology Co., Ltd.", "kind": "cert"},
+{"ip": "94.190.209.180", "name": "HKT Limited", "kind": "cert"},
+{"ip": "94.190.213.131", "name": "HKT Limited", "kind": "cert"},
+{"ip": "103.142.147.14", "name": "19 Chun Wang Street, Tseung Kwan O Industrial Estate, N.T. Hong Kong", "kind": "refused"},
+{"ip": "113.28.67.105", "name": "PCCW IMS Ltd (PCCW Business Internet Access)", "kind": "cert"},
+{"ip": "118.140.0.238", "name": "HGC Global Communications Limited", "kind": "refused"},
+{"ip": "202.153.110.47", "name": "VDC Powerbase Hong Kong Data Centers Limited", "kind": "cert"},
+{"ip": "202.181.233.243", "name": "HongKong Commercial Internet Exchange", "kind": "refused"},
+{"ip": "220.241.227.4", "name": "PCCW IMS Ltd (PCCW Business Internet Access)", "kind": "refused"}
+]

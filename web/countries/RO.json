@@ -1,0 +1,13 @@
+[
+{"ip": "86.105.27.1", "name": "RDH SRL", "kind": "cert"},
+{"ip": "89.38.58.131", "name": "Easynet Consulting Srl", "kind": "cert"},
+{"ip": "89.40.184.9", "name": "Nova Communication SRL", "kind": "refused"},
+{"ip": "89.42.219.139", "name": "ROMARG SRL", "kind": "refused"},
+{"ip": "89.165.142.251", "name": "Nextgen Communications Srl", "kind": "refused"},
+{"ip": "94.53.116.110", "name": "Nextgen Communications Srl", "kind": "refused"},
+{"ip": "95.215.19.53", "name": "Materialism s.r.l.", "kind": "cert"},
+{"ip": "109.163.232.228", "name": "Voxility LLP", "kind": "refused"},
+{"ip": "141.85.161.17", "name": "Agentia de Administrare a Retelei Nationale de Informatica pentru Educatie si Cercetare", "kind": "refused"},
+{"ip": "193.226.61.1", "name": "Euroweb Romania S.R.L.", "kind": "refused"},
+{"ip": "193.230.183.201", "name": "Euroweb Romania S.R.L.", "kind": "refused"}
+]

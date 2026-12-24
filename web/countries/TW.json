@@ -1,0 +1,15 @@
+[
+{"ip": "59.125.155.62", "name": "Data Communication Business Group", "kind": "refused"},
+{"ip": "59.125.246.99", "name": "Data Communication Business Group", "kind": "refused"},
+{"ip": "60.248.142.199", "name": "Data Communication Business Group", "kind": "refused"},
+{"ip": "60.251.132.74", "name": "Data Communication Business Group", "kind": "cert"},
+{"ip": "101.102.103.104", "name": "Taiwan Network Information Center", "kind": "cert"},
+{"ip": "114.35.242.247", "name": "Data Communication Business Group", "kind": "cert"},
+{"ip": "125.229.59.173", "name": "Data Communication Business Group", "kind": "refused"},
+{"ip": "168.95.1.1", "name": "Data Communication Business Group", "kind": "cert"},
+{"ip": "168.95.192.1", "name": "Data Communication Business Group", "kind": "cert"},
+{"ip": "211.23.246.116", "name": "Data Communication Business Group", "kind": "refused"},
+{"ip": "218.161.40.163", "name": "Data Communication Business Group", "kind": "cert"},
+{"ip": "2001:de4::101", "name": "Taiwan Network Information Center", "kind": "cert"},
+{"ip": "2001:b000:168::1", "name": "Data Communication Business Group", "kind": "cert"}
+]

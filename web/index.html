@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e1e2e">
-<meta name="description" content="在手机上实测并优选最快的 IPv4 / IPv6 DNS">
+<meta name="description" content="按 IP 所在国家，在手机上实测并优选最快的 IPv4 / IPv6 DNS">
 <title>DNS 优选</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -13,20 +13,21 @@
 <body>
 <main>
   <header>
-    <div><h1 data-t="title">DNS 优选</h1><p data-t="subtitle"></p></div>
+    <div><h1 id="place">DNS 优选</h1><p id="ip"></p></div>
     <nav id="languages" aria-label="Language"></nav>
   </header>
   <div id="cards"></div>
   <div class="track"><div id="bar"></div></div>
   <p id="status" role="status"></p>
   <p id="counts"></p>
+  <p id="sparse" hidden></p>
   <button id="again" type="button">重新优选</button>
   <section id="use" hidden>
     <h2 data-t="use"></h2>
     <p id="useNote"></p>
+    <p data-t="manual"></p>
     <div id="ios"><h3 data-t="ios"></h3><a id="profile" class="action"></a><p data-t="iosSteps"></p></div>
     <div id="android"><h3 data-t="android"></h3><button id="hostname" class="action" type="button"></button><p data-t="androidSteps"></p></div>
-    <p data-t="manual"></p>
   </section>
   <section id="results" hidden>
     <details open><summary data-t="all6"></summary><ol id="list6"></ol></details>

@@ -1,0 +1,15 @@
+[
+{"ip": "186.96.11.240", "name": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.", "kind": "cert"},
+{"ip": "187.141.176.81", "name": "UNINET", "kind": "refused"},
+{"ip": "187.188.150.41", "name": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.", "kind": "refused"},
+{"ip": "187.216.86.65", "name": "UNINET", "kind": "refused"},
+{"ip": "189.211.77.206", "name": "Axtel, S.A.B. de C.V.", "kind": "refused"},
+{"ip": "189.254.40.179", "name": "UNINET", "kind": "cert"},
+{"ip": "200.52.80.60", "name": "Megacable Comunicaciones de Mexico, S.A. de C.V.", "kind": "refused"},
+{"ip": "200.76.52.60", "name": "Alestra, S. de R.L. de C.V.", "kind": "cert"},
+{"ip": "201.96.27.129", "name": "UNINET", "kind": "refused"},
+{"ip": "201.143.181.110", "name": "UNINET", "kind": "refused"},
+{"ip": "201.144.40.97", "name": "UNINET", "kind": "refused"},
+{"ip": "201.148.17.110", "name": "Operbes, S.A. de C.V.", "kind": "cert"},
+{"ip": "201.171.254.115", "name": "UNINET", "kind": "cert"}
+]

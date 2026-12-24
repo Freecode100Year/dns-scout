@@ -1,0 +1,9 @@
+[
+{"ip": "1.10.10.10", "name": "BHARAT PUBLIC DNS (1.10.10.10)", "kind": "cert"},
+{"ip": "36.50.50.50", "name": "BHARAT PUBLIC DNS (1.10.10.10)", "kind": "cert"},
+{"ip": "103.99.150.10", "name": "Skylink Fibernet Private Limited", "kind": "refused"},
+{"ip": "115.243.102.142", "name": "Reliance Jio Infocomm Limited", "kind": "cert"},
+{"ip": "150.242.17.4", "name": "Ishan's Network", "kind": "cert"},
+{"ip": "2001:de2::1", "name": "BHARAT PUBLIC DNS (1.10.10.10)", "kind": "cert"},
+{"ip": "2409::1", "name": "BHARAT PUBLIC DNS (1.10.10.10)", "kind": "cert"}
+]

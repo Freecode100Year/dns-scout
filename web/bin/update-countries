@@ -1,0 +1,127 @@
+#!/usr/bin/python3
+# Writes web/countries/<code>.json: each country's public DNS servers that the
+# page can time. Takes about a minute and needs IPv6. Run it from a network that
+# doesn't intercept DNS (it checks), after omarchy/bin/update-nameservers.
+#
+# A server is kept if it resolves known names correctly, doesn't invent
+# addresses for a missing one, and turns away an HTTPS connection promptly:
+#   refused  nothing listens on port 443; the refusal takes one round trip
+#   cert     its certificate isn't for its IP; finding out takes two or more
+import asyncio
+import json
+import pathlib
+import random
+import socket
+import ssl
+import struct
+import sys
+import time
+
+web = pathlib.Path(__file__).resolve().parent.parent
+listed = json.loads((web.parent / "omarchy/data/nameservers.json").read_text(encoding="utf-8"))
+known = {ip for p in json.loads((web / "servers.json").read_text(encoding="utf-8")) for ip in p["v4"] + p["v6"]}
+servers = {s["ip"]: (code, s["as_org"]) for code, rows in listed.items() if code != "ZZ"
+           for s in rows if s["reliability"] >= 0.9 and s["ip"] not in known}
+missing = f"nx{random.randrange(10**9)}.dns-scout-test.com"
+QUESTIONS = [("one.one.one.one", {b"\1\1\1\1", b"\1\0\0\1"}), ("dns.google", {b"\x08\x08\x08\x08", b"\x08\x08\x04\x04"}),
+             (missing, set())]
+
+
+class Replies(asyncio.DatagramProtocol):
+    def __init__(self):
+        self.seen = {}
+
+    def datagram_received(self, data, address):
+        if len(data) >= 12:
+            self.seen.setdefault((address[0], struct.unpack(">H", data[:2])[0]), data)
+
+
+def query(name, number):
+    labels = b"".join(bytes([len(part)]) + part.encode() for part in name.split("."))
+    return struct.pack(">HHHHHH", number, 0x100, 1, 0, 0, 0) + labels + b"\0\0\1\0\1"
+
+
+def addresses(data):
+    at = 12
+    while data[at]:
+        at += data[at] + 1
+    at += 5
+    found = set()
+    for _ in range(struct.unpack(">H", data[6:8])[0]):
+        while data[at] and data[at] < 192:
+            at += data[at] + 1
+        at += 2 if data[at] >= 192 else 1
+        kind, _, _, size = struct.unpack(">HHIH", data[at:at + 10])
+        at += 10
+        if kind == 1:
+            found.add(data[at:at + size])
+        at += size
+    return found
+
+
+def honest(replies, ip):
+    try:
+        for number, (_, right) in enumerate(QUESTIONS):
+            found = addresses(replies.seen[ip, number])
+            if not found <= right or bool(found) != bool(right):
+                return False
+        return True
+    except (KeyError, IndexError, struct.error):
+        return False
+
+
+async def main():
+    loop = asyncio.get_running_loop()
+    replies = Replies()
+    v4, _ = await loop.create_datagram_endpoint(lambda: replies, local_addr=("0.0.0.0", 0))
+    v6, _ = await loop.create_datagram_endpoint(lambda: replies, local_addr=("::", 0), family=socket.AF_INET6)
+    # Nothing lives at this address, so an answer means the network made it up.
+    v4.sendto(query("example.com", 99), ("192.0.2.1", 53))
+    for _ in range(2):
+        for number, (name, _) in enumerate(QUESTIONS):
+            waiting = [ip for ip in servers if (ip, number) not in replies.seen]
+            random.shuffle(waiting)
+            for i, ip in enumerate(waiting):
+                (v6 if ":" in ip else v4).sendto(query(name, number), (ip, 53))
+                if i % 6 == 5:
+                    await asyncio.sleep(0.01)
+        await asyncio.sleep(2)
+    if ("192.0.2.1", 99) in replies.seen:
+        sys.exit("This network answers DNS itself, so nothing was changed.")
+    good = [ip for ip in servers if honest(replies, ip)]
+
+    context, limit, kinds = ssl.create_default_context(), asyncio.Semaphore(200), {}
+
+    async def connect(ip):
+        async with limit:
+            try:
+                _, writer = await asyncio.wait_for(asyncio.open_connection(ip, 443, ssl=context, server_hostname=ip), 3)
+                writer.close()
+            except ssl.SSLCertVerificationError:
+                kinds[ip] = "cert"
+            except ConnectionRefusedError:
+                kinds[ip] = "refused"
+            except (OSError, asyncio.TimeoutError):
+                pass
+
+    await asyncio.gather(*map(connect, good))
+    if len(kinds) < 500:
+        sys.exit(f"Only {len(kinds)} servers passed, so nothing was changed.")
+    countries = {}
+    for ip, kind in kinds.items():
+        code, name = servers[ip]
+        countries.setdefault(code, []).append({"ip": ip, "name": name, "kind": kind})
+    out = web / "countries"
+    out.mkdir(exist_ok=True)
+    for old in out.glob("*.json"):
+        old.unlink()
+    for code, rows in countries.items():
+        rows.sort(key=lambda r: (":" in r["ip"], socket.inet_pton(socket.AF_INET6 if ":" in r["ip"] else socket.AF_INET, r["ip"])))
+        (out / f"{code}.json").write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n", encoding="utf-8")
+    print(f"{len(servers)} tried, {len(good)} honest, {len(kinds)} kept in {len(countries)} countries, "
+          f"{sum(':' in ip for ip in kinds)} IPv6")
+
+
+started = time.monotonic()
+asyncio.run(main())
+print(f"{time.monotonic() - started:.0f} s")

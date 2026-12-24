@@ -1,0 +1,12 @@
+[
+{"ip": "181.48.200.174", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "181.49.39.14", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "181.49.101.226", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "181.49.173.158", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "186.194.160.118", "name": "TELENET DIGITAL S.A.S", "kind": "refused"},
+{"ip": "190.85.62.74", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "190.145.16.238", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "190.145.215.198", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "190.145.237.182", "name": "Telmex Colombia S.A.", "kind": "refused"},
+{"ip": "190.146.14.254", "name": "Telmex Colombia S.A.", "kind": "refused"}
+]
