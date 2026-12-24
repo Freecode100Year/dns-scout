@@ -42,9 +42,10 @@ sudo is set up not to. Before uninstalling with `sudo pacman -R dns-scout`, choo
    region codes). Online, only your country's list is updated: new addresses are added and none removed. Servers
    with at least 90% reliability over IPv4 are tested.
 3. Timing: one query to each, three more to the fastest 80, then twelve to the best 16. The median counts, and at
-   least 90% must be answered.
+   least 90% must be answered. The wait adapts to your connection (0.8 to 3 seconds), and where the connection itself
+   loses packets the 90% is relaxed, to 50% at the lowest.
 4. Honesty: servers that invent addresses or forge known ones are out, however fast.
-5. Where a country has too few, Cloudflare, Google, Quad9, OpenDNS, AliDNS, and DNSPod fill in.
+5. If fewer than two of the 16 pass, the next 16 and well-known global servers are tested. Where a country has too few, Cloudflare, Google, Quad9, OpenDNS, AliDNS, and DNSPod fill in.
 
 ## What it changes
 

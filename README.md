@@ -7,7 +7,7 @@
 **Omarchy 安装 / Install / Instalar**
 
 ```bash
-curl -fL -o /tmp/dns-scout-1.2.0-1-x86_64.pkg.tar.zst https://github.com/Freecode100Year/dns-scout/releases/download/omarchy-v1.2.0/dns-scout-1.2.0-1-x86_64.pkg.tar.zst && sudo pacman -U /tmp/dns-scout-1.2.0-1-x86_64.pkg.tar.zst
+curl -fL -o /tmp/dns-scout-1.2.1-1-x86_64.pkg.tar.zst https://github.com/Freecode100Year/dns-scout/releases/download/omarchy-v1.2.1/dns-scout-1.2.1-1-x86_64.pkg.tar.zst && sudo pacman -U /tmp/dns-scout-1.2.1-1-x86_64.pkg.tar.zst
 ```
 
 | 系统 / System / Sistema | 说明 / Guide / Guía |

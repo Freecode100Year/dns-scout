@@ -18,6 +18,12 @@ quint32 address(const char *text) {
     return QHostAddress(QString::fromLatin1(text)).toIPv4Address();
 }
 
+double median(QList<double> values) {
+    std::sort(values.begin(), values.end());
+    const qsizetype middle = values.size() / 2;
+    return values.size() % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+}
+
 } // namespace
 
 namespace Selector {
@@ -104,12 +110,27 @@ Outcome run(const QList<Candidate> &country, const Options &options, const std::
         if (!listed.contains(c.ip))
             all << c;
 
+    // A download elsewhere on the connection can hold every reply back by a
+    // second. That says nothing about the servers, so the wait follows the
+    // network. The factor leaves room for the load the sweep itself adds.
+    QList<DnsProbe::Question> gauge;
+    for (int round = 0; round < 2; ++round)
+        for (const QString &ip : options.landmarks)
+            gauge << DnsProbe::Question{ip, options.domains.first()};
+    QList<double> delays;
+    for (const DnsProbe::Answer &answer : prober.ask(gauge, options.slowestMs, 6, cancel))
+        if (answer.ms >= 0)
+            delays << answer.ms;
+    int patience = options.timeoutMs;
+    if (!delays.isEmpty())
+        patience = qBound(options.timeoutMs, int(8 * median(delays)), qMax(options.timeoutMs, options.slowestMs));
+
     // One query to everyone finds who answers from here, and roughly how fast.
     QList<DnsProbe::Question> sweep;
     for (const Candidate &c : all)
         sweep << DnsProbe::Question{c.ip, options.domains.first()};
     sweep << DnsProbe::Question{options.blackhole, options.domains.first()};
-    const auto first = prober.ask(sweep, options.timeoutMs, options.concurrency, cancel,
+    const auto first = prober.ask(sweep, patience, options.concurrency, cancel,
                                      [&](int done) { report(0.6 * done / sweep.size()); });
     if (cancel)
         return outcome;
@@ -137,7 +158,7 @@ Outcome run(const QList<Candidate> &country, const Options &options, const std::
     for (int round = 0; round < 3; ++round)
         for (const Measured &m : front)
             again << DnsProbe::Question{m.candidate.ip, options.domains.first()};
-    const auto repeated = prober.ask(again, options.timeoutMs, 24, cancel,
+    const auto repeated = prober.ask(again, patience, 24, cancel,
                                         [&](int done) { report(0.6 + 0.15 * done / again.size()); });
     for (qsizetype i = 0; i < repeated.size(); ++i)
         if (Measured &m = front[i % front.size()]; repeated[i].resolved())
@@ -147,81 +168,122 @@ Outcome run(const QList<Candidate> &country, const Options &options, const std::
     for (const Measured &m : front)
         outcome.front << m.candidate;
 
-    // Reserves only take up time where the country's own might not do.
-    QList<Measured> finalists = front.mid(0, options.finalists);
-    if (finalists.size() < 8)
-        finalists << spare;
-    const qsizetype ipv4Count = finalists.size();
-    for (const Candidate &c : googleIpv6())
-        finalists << Measured{c};
-
-    // Repeated queries, one server after another so none is asked twice at
-    // once, and few in flight so they don't slow each other down.
-    QList<DnsProbe::Question> timing;
-    for (int round = 0; round < options.rounds; ++round)
-        for (const QByteArray &domain : options.domains)
-            for (const Measured &m : finalists)
-                timing << DnsProbe::Question{m.candidate.ip, domain};
-    const auto timed = prober.ask(timing, options.timeoutMs / 2, 8, cancel,
-                                     [&](int done) { report(0.75 + 0.15 * done / timing.size()); });
-
     // A resolver that invents an address for a name nobody registered, or
     // forges the fixed ones, is out however fast it is.
     QByteArray unregistered = "dns-scout-";
     for (int i = 0; i < 20; ++i)
         unregistered += char('a' + QRandomGenerator::global()->bounded(26));
     unregistered += ".com";
-    QList<DnsProbe::Question> trust;
-    for (qsizetype i = 0; i < ipv4Count; ++i) {
-        trust << DnsProbe::Question{finalists[i].candidate.ip, unregistered};
-        for (const Reference &reference : options.references)
-            trust << DnsProbe::Question{finalists[i].candidate.ip, reference.name};
+
+    // Times the servers and returns, for each, whether its answers are honest.
+    const int samples = options.rounds * int(options.domains.size());
+    auto judge = [&](QList<Measured> &servers, double from, double to) {
+        // One server after another so none is asked twice at once, and few in
+        // flight so they don't slow each other down.
+        QList<DnsProbe::Question> timing;
+        for (int round = 0; round < options.rounds; ++round)
+            for (const QByteArray &domain : options.domains)
+                for (const Measured &m : servers)
+                    timing << DnsProbe::Question{m.candidate.ip, domain};
+        const double turn = from + (to - from) * 0.6;
+        const auto timed = prober.ask(timing, patience, 8, cancel,
+                                      [&](int done) { report(from + (turn - from) * done / timing.size()); });
+
+        QList<DnsProbe::Question> trust;
+        for (const Measured &m : servers) {
+            trust << DnsProbe::Question{m.candidate.ip, unregistered};
+            for (const Reference &reference : options.references)
+                trust << DnsProbe::Question{m.candidate.ip, reference.name};
+        }
+        auto trusted = prober.ask(trust, qMax(patience, options.timeoutMs * 2), 16, cancel,
+                                        [&](int done) { report(turn + (to - turn) * done / trust.size()); });
+
+        // A lost packet isn't a lie, so what went unanswered is asked once more.
+        QList<DnsProbe::Question> unanswered;
+        QList<qsizetype> places;
+        for (qsizetype i = 0; i < trust.size(); ++i) {
+            if (trusted[i].ms < 0) {
+                unanswered << trust[i];
+                places << i;
+            }
+        }
+        const auto second = prober.ask(unanswered, qMax(patience, options.timeoutMs * 2), 16, cancel);
+        for (qsizetype i = 0; i < second.size(); ++i)
+            trusted[places[i]] = second[i];
+
+        QList<bool> honest;
+        for (qsizetype i = 0; i < servers.size(); ++i) {
+            Measured &m = servers[i];
+            QList<double> times;
+            for (int s = 0; s < samples; ++s)
+                if (const auto &answer = timed[s * servers.size() + i]; answer.resolved())
+                    times << answer.ms;
+            m.success = double(times.size()) / samples;
+            m.ms = -1;
+            if (!times.isEmpty()) {
+                m.ms = median(times);
+                double mean = 0, variance = 0;
+                for (double t : times)
+                    mean += t / times.size();
+                for (double t : times)
+                    variance += (t - mean) * (t - mean) / times.size();
+                m.jitter = std::sqrt(variance);
+            }
+
+            const qsizetype offset = i * (options.references.size() + 1);
+            const DnsProbe::Answer &invented = trusted[offset];
+            int right = 0;
+            for (qsizetype r = 0; r < options.references.size(); ++r) {
+                const DnsProbe::Answer &answer = trusted[offset + 1 + r];
+                const QList<quint32> &known = options.references[r].addresses;
+                if (answer.resolved()
+                    && std::all_of(answer.addresses.begin(), answer.addresses.end(),
+                                   [&](quint32 a) { return known.contains(a); }))
+                    ++right;
+            }
+            honest << (invented.ms >= 0 && invented.addresses.isEmpty() && right >= options.referencesNeeded);
+        }
+        return honest;
+    };
+
+    QList<Measured> judged;
+    double best = 0; // The best share answered: what this network lets through.
+    auto pick = [&](QList<Measured> servers, double from, double to) {
+        const QList<bool> honest = judge(servers, from, to);
+        for (qsizetype i = 0; i < servers.size(); ++i) {
+            best = qMax(best, servers[i].success);
+            if (honest[i])
+                judged << servers[i];
+        }
+        // Losing more than one query in twelve isn't good enough to live with,
+        // unless the network loses them whoever is asked.
+        const double enough = qMax(0.5, qMin(0.9, best - 0.1));
+        outcome.ipv4.clear();
+        for (const Measured &m : judged)
+            if (m.success >= enough)
+                outcome.ipv4 << m;
+    };
+
+    for (const Candidate &c : googleIpv6())
+        outcome.ipv6 << Measured{c};
+    judge(outcome.ipv6, 0.75, 0.78);
+
+    // Reserves only take up time where the country's own might not do.
+    QList<Measured> finalists = front.mid(0, options.finalists);
+    const bool few = finalists.size() < 8;
+    if (few)
+        finalists << spare;
+    pick(finalists, 0.78, 0.92);
+    if (outcome.ipv4.size() < 2 && !cancel) {
+        QList<Measured> others = front.mid(options.finalists, options.finalists);
+        if (!few)
+            others << spare;
+        if (!others.isEmpty())
+            pick(others, 0.92, 1);
     }
-    const auto trusted = prober.ask(trust, options.timeoutMs * 2, 16, cancel,
-                                       [&](int done) { report(0.9 + 0.1 * done / trust.size()); });
     if (cancel)
         return outcome;
 
-    const int samples = options.rounds * int(options.domains.size());
-    for (qsizetype i = 0; i < finalists.size(); ++i) {
-        Measured &m = finalists[i];
-        QList<double> times;
-        for (int s = 0; s < samples; ++s)
-            if (const auto &answer = timed[s * finalists.size() + i]; answer.resolved())
-                times << answer.ms;
-        m.success = double(times.size()) / samples;
-        m.ms = -1;
-        if (!times.isEmpty()) {
-            std::sort(times.begin(), times.end());
-            const qsizetype middle = times.size() / 2;
-            m.ms = times.size() % 2 ? times[middle] : (times[middle - 1] + times[middle]) / 2;
-            double mean = 0, variance = 0;
-            for (double t : times)
-                mean += t / times.size();
-            for (double t : times)
-                variance += (t - mean) * (t - mean) / times.size();
-            m.jitter = std::sqrt(variance);
-        }
-        if (i >= ipv4Count) {
-            outcome.ipv6 << m;
-            continue;
-        }
-
-        const qsizetype offset = i * (options.references.size() + 1);
-        const DnsProbe::Answer &invented = trusted[offset];
-        int right = 0;
-        for (qsizetype r = 0; r < options.references.size(); ++r) {
-            const DnsProbe::Answer &answer = trusted[offset + 1 + r];
-            const QList<quint32> &known = options.references[r].addresses;
-            if (answer.resolved()
-                && std::all_of(answer.addresses.begin(), answer.addresses.end(),
-                               [&](quint32 a) { return known.contains(a); }))
-                ++right;
-        }
-        // Losing more than one query in twelve isn't good enough to live with.
-        if (invented.ms >= 0 && invented.addresses.isEmpty() && right >= options.referencesNeeded && m.success >= 0.9)
-            outcome.ipv4 << m;
-    }
     std::sort(outcome.ipv4.begin(), outcome.ipv4.end(), faster);
     outcome.ipv4 = outcome.ipv4.mid(0, 2);
     // Reserves rank after the country's own whatever their speed; the pair

@@ -42,9 +42,10 @@ esté configurado para no pedirla. Antes de desinstalar con `sudo pacman -R dns-
    códigos de país o región). Con conexión solo se actualiza la lista de tu país: se añaden direcciones nuevas y no
    se elimina ninguna. Se prueban los servidores IPv4 con al menos un 90 % de fiabilidad.
 3. Medición: una consulta a cada uno, tres más a los 80 más rápidos y doce a los 16 mejores. Cuenta la mediana, y
-   deben responder al menos el 90 %.
+   deben responder al menos el 90 %. La espera se adapta a tu conexión (de 0,8 a 3 segundos) y, si la propia conexión
+   pierde paquetes, ese 90 % se relaja hasta un mínimo del 50 %.
 4. Honestidad: se descartan los servidores que inventan direcciones o falsifican las conocidas, por rápidos que sean.
-5. Si un país tiene muy pocos, se completan con Cloudflare, Google, Quad9, OpenDNS, AliDNS y DNSPod.
+5. Si pasan menos de dos de los 16, se prueban los 16 siguientes y servidores globales conocidos. Si un país tiene muy pocos, se completan con Cloudflare, Google, Quad9, OpenDNS, AliDNS y DNSPod.
 
 ## Qué cambia en el sistema
 

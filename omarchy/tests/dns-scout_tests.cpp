@@ -207,11 +207,15 @@ public:
             close(server.fd);
     }
 
-    bool start() {
+    // `lag` holds back every reply, and one query in `lossy` is dropped, as a
+    // busy or bad network does whichever server is asked.
+    bool start(int lag = 0, int lossy = 0) {
+        m_lossy = lossy;
         // Address, delay, whether it invents names, whether it forges known ones.
         m_servers = {{2, 40, false, false}, {3, 15, false, false}, {4, 1, true, false},
                      {5, 1, false, true},   {7, 80, false, false}};
         for (Server &server : m_servers) {
+            server.delay += lag;
             sockaddr_in address{};
             address.sin_family = AF_INET;
             address.sin_addr.s_addr = htonl(0x7f000000 | server.host);
@@ -239,6 +243,8 @@ public:
         Selector::Options options;
         options.port = m_port;
         options.timeoutMs = 300;
+        options.slowestMs = 1500;
+        options.landmarks = {"127.0.0.2", "127.0.0.3"};
         options.rounds = 2;
         options.references = {{"known.example", {0x01010101}}};
         options.blackhole = "127.0.0.250";
@@ -271,6 +277,7 @@ private:
         bool invents;
         bool forges;
         int fd = -1;
+        int asked = 0;
     };
     struct Due {
         std::chrono::steady_clock::time_point at;
@@ -282,12 +289,12 @@ private:
     void serve() {
         std::vector<Due> due;
         while (!m_stop) {
-            for (const Server &server : m_servers) {
+            for (Server &server : m_servers) {
                 char buffer[512];
                 sockaddr_in from{};
                 socklen_t size = sizeof from;
                 const ssize_t got = recvfrom(server.fd, buffer, sizeof buffer, 0, reinterpret_cast<sockaddr *>(&from), &size);
-                if (got < 12)
+                if (got < 12 || (m_lossy && ++server.asked % m_lossy == 0))
                     continue;
                 const QByteArray query(buffer, got);
                 QList<quint32> addresses{0x0a0b0c0d};
@@ -315,6 +322,7 @@ private:
     std::thread m_thread;
     std::atomic_bool m_stop{false};
     quint16 m_port = 0;
+    int m_lossy = 0;
 };
 
 } // namespace
@@ -649,6 +657,43 @@ private slots:
         QVERIFY(Selector::run(dns.candidates(), intercepted, cancel).intercepted);
         cancel = true;
         QVERIFY(Selector::run(dns.candidates(), dns.options(), cancel).ipv4.isEmpty());
+    }
+
+    // A download that fills the connection holds back every reply alike.
+    void aSlowNetworkStillFindsServers() {
+        FakeDns dns;
+        QVERIFY(dns.start(500));
+        std::atomic_bool cancel{false};
+        const auto outcome = Selector::run(dns.candidates(), dns.options(), cancel);
+        QCOMPARE(outcome.ipv4.size(), 2);
+        QCOMPARE(outcome.ipv4[0].candidate.ip, QString("127.0.0.3"));
+        QCOMPARE(outcome.ipv4[1].candidate.ip, QString("127.0.0.2"));
+        QVERIFY(outcome.ipv4[0].ms >= 500);
+    }
+
+    void aLossyNetworkStillFindsServers() {
+        FakeDns dns;
+        QVERIFY(dns.start(0, 5));
+        std::atomic_bool cancel{false};
+        auto options = dns.options();
+        options.rounds = 5; // Fifteen queries each, so all lose the same three.
+        const auto outcome = Selector::run(dns.candidates(), options, cancel);
+        QCOMPARE(outcome.ipv4.size(), 2);
+        QCOMPARE(outcome.ipv4[0].candidate.ip, QString("127.0.0.3"));
+        QCOMPARE(outcome.ipv4[1].candidate.ip, QString("127.0.0.2"));
+    }
+
+    // The two quickest are both dishonest, so the ones behind them are tried.
+    void theNextInLineReplaceDishonestWinners() {
+        FakeDns dns;
+        QVERIFY(dns.start());
+        std::atomic_bool cancel{false};
+        auto options = dns.options();
+        options.finalists = 2;
+        const auto outcome = Selector::run(dns.candidates(), options, cancel);
+        QCOMPARE(outcome.ipv4.size(), 2);
+        QCOMPARE(outcome.ipv4[0].candidate.ip, QString("127.0.0.3"));
+        QCOMPARE(outcome.ipv4[1].candidate.ip, QString("127.0.0.2"));
     }
 
     void aRunEndsWithTheWinnersApplied() {

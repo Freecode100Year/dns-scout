@@ -4,6 +4,7 @@
 #include <QJsonArray>
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 #include <atomic>
 #include <functional>
@@ -44,7 +45,12 @@ struct Reference {
 
 struct Options {
     quint16 port = 53;
+    // How long a query is waited for on a quick network, and at most on one
+    // that is slow or busy with a download.
     int timeoutMs = 800;
+    int slowestMs = 3000;
+    // Servers whose replies tell how slow the network is right now.
+    QStringList landmarks{"1.1.1.1", "8.8.8.8", "9.9.9.9", "208.67.222.222", "223.5.5.5", "119.29.29.29"};
     int concurrency = 96;
     int finalists = 16;
     int rounds = 4;
