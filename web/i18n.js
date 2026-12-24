@@ -22,7 +22,7 @@ export const TEXT = {
     noV6: 'This network has no IPv6', noReply: 'No reply', copied: 'Copied {0}', copyFailed: "Couldn't copy. Press and hold to select it",
     use: 'Use it on your phone', useNote: "A web page can't change the system DNS itself, so you confirm it once. This sets {0}, which runs the preferred IPv4 server. It's encrypted and covers both Wi-Fi and mobile data.",
     ios: 'iPhone / iPad', iosButton: 'Download the {0} profile',
-    iosSteps: 'Open this page in Safari and allow the download. If you don't see “Profile Downloaded”, open the file from Downloads in the Files app. Then install it in Settings → General → VPN & Device Management. The profile is shown as “Not Signed”. Remove it to go back.',
+    iosSteps: 'Open this page in Safari and allow the download. If you don’t see “Profile Downloaded”, open the file from Downloads in the Files app. Then install it in Settings → General → VPN & Device Management. The profile is shown as “Not Signed”. Remove it to go back.',
     android: 'Android', androidButton: 'Copy {0}',
     androidSteps: 'Go to Settings → Network & internet → Private DNS, choose “Private DNS provider hostname”, paste and save. Choose “Automatic” to go back.',
     manual: "To change a single Wi-Fi network only, enter the IPv4 and IPv6 addresses above in that network's DNS settings.",
