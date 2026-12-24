@@ -1,0 +1,41 @@
+#!/usr/bin/python3
+# Writes an iPhone/iPad DNS profile for every provider in servers.json.
+# Run it after changing that file.
+import json
+import pathlib
+import plistlib
+import uuid
+
+web = pathlib.Path(__file__).resolve().parent.parent
+providers = json.loads((web / "servers.json").read_text(encoding="utf-8"))
+out = web / "profiles"
+out.mkdir(exist_ok=True)
+for old in out.glob("*.mobileconfig"):
+    old.unlink()
+
+for p in providers:
+    # One identifier for all of them, so installing another replaces the last.
+    base = "org.freecode100year.dns-scout"
+    ident = lambda part: str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{p['id']}.{part}.{base}")).upper()
+    profile = {
+        "PayloadType": "Configuration",
+        "PayloadVersion": 1,
+        "PayloadIdentifier": base,
+        "PayloadUUID": ident("profile"),
+        "PayloadDisplayName": f"DNS Scout · {p['name']}",
+        "PayloadDescription": f"Encrypted DNS: {p['name']} ({p['doh']})",
+        "PayloadContent": [{
+            "PayloadType": "com.apple.dnsSettings.managed",
+            "PayloadVersion": 1,
+            "PayloadIdentifier": f"{base}.settings",
+            "PayloadUUID": ident("settings"),
+            "PayloadDisplayName": p["name"],
+            "DNSSettings": {
+                "DNSProtocol": "HTTPS",
+                "ServerURL": p["doh"],
+                "ServerAddresses": p["v4"] + p["v6"],
+            },
+        }],
+    }
+    (out / f"{p['id']}.mobileconfig").write_bytes(plistlib.dumps(profile))
+print(f"{len(providers)} profiles")

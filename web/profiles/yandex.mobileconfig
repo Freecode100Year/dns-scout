@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>77.88.8.8</string>
+					<string>77.88.8.1</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://common.dot.dns.yandex.net/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Yandex</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>7BCCE206-72A2-532E-B562-A5BD2C000D1D</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: Yandex (https://common.dot.dns.yandex.net/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · Yandex</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>97FF6082-8E47-52E9-A29C-0520B4BE4183</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

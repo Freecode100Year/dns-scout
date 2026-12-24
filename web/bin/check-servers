@@ -1,0 +1,30 @@
+#!/usr/bin/python3
+# Asks every address in servers.json over HTTPS, the way the page does.
+# Needs IPv6. Run it before changing the list.
+import concurrent.futures
+import json
+import pathlib
+import subprocess
+import sys
+
+QUERY = "AAABAAABAAAAAAAAB2V4YW1wbGUDY29tAAABAAE"  # example.com A
+providers = json.loads((pathlib.Path(__file__).resolve().parent.parent / "servers.json").read_text(encoding="utf-8"))
+checks = [(p, f"https://{f'[{ip}]' if ':' in ip else ip}/dns-query") for p in providers for ip in p["v4"] + p["v6"]]
+checks += [(p, p["doh"]) for p in providers]
+
+
+def check(item):
+    provider, url = item
+    run = subprocess.run(["curl", "-sS", "-i", "-m", "8", "-H", "accept: application/dns-message",
+                          "-H", "origin: https://example.com", f"{url}?dns={QUERY}"], capture_output=True)
+    head, _, body = run.stdout.partition(b"\r\n\r\n")
+    if b" 200" not in head.split(b"\r\n")[0] or len(body) < 13 or body[7] == 0:
+        return f"{url}: no answer {run.stderr.decode().strip()}"
+    if provider["cors"] and url != provider["doh"] and b"access-control-allow-origin" not in head.lower():
+        return f"{url}: marked cors, but sends no CORS header"
+
+
+with concurrent.futures.ThreadPoolExecutor(10) as pool:
+    failures = [f for f in pool.map(check, checks) if f]
+print("\n".join(failures) or f"All {len(checks)} endpoints answer.")
+sys.exit(bool(failures))

@@ -2,6 +2,8 @@
 
 ![DNS Scout · Omarchy](docs/omarchy.png)
 
+**手机网页版 / Web / Versión web**: <https://freecode100year.github.io/dns-scout/> · [说明 / Guide / Guía](web/README.md)
+
 **Omarchy 安装 / Install / Instalar**
 
 ```bash

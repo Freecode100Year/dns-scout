@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>208.67.222.222</string>
+					<string>208.67.220.220</string>
+					<string>2620:119:35::35</string>
+					<string>2620:119:53::53</string>
+					<string>2620:0:ccc::2</string>
+					<string>2620:0:ccd::2</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://doh.opendns.com/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Cisco OpenDNS</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>453F683C-4939-5AC4-8EE0-4C238CC18D52</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: Cisco OpenDNS (https://doh.opendns.com/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · Cisco OpenDNS</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>974EE05E-64EC-5BBA-9E9A-58C7DE6A4F7A</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

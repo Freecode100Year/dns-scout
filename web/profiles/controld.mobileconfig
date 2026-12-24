@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>76.76.2.11</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://freedns.controld.com/p0</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Control D</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>B782DBED-0DE3-5C15-B997-E0C3D70D2BE0</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: Control D (https://freedns.controld.com/p0)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · Control D</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>283D2ABA-C371-59D5-978C-D65ECABD32DE</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

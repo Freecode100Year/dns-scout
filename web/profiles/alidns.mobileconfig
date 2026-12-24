@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>223.5.5.5</string>
+					<string>223.6.6.6</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://dns.alidns.com/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>AliDNS</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>A9FC64E2-0235-53BB-A452-E60C16600649</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: AliDNS (https://dns.alidns.com/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · AliDNS</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>C2F2DC84-1496-5E86-8A0C-3ADB35A4BF51</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

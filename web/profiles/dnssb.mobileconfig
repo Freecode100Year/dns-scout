@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>185.222.222.222</string>
+					<string>45.11.45.11</string>
+					<string>2a09::</string>
+					<string>2a11::</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://doh.dns.sb/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>DNS.SB</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>DE20F1F4-D553-5D8B-8E7B-8275765071C5</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: DNS.SB (https://doh.dns.sb/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · DNS.SB</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>575C6CBE-52F1-5303-A455-20A11A667132</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>5.1.66.255</string>
+					<string>185.150.99.255</string>
+					<string>2001:678:e68:f000::</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://doh.ffmuc.net/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Freifunk München</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>FE2ECA08-B86D-531D-88AC-67A8D9FE8EC0</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: Freifunk München (https://doh.ffmuc.net/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · Freifunk München</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>E74BF6EE-2B5D-5DA4-B277-946FA53E6DEC</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

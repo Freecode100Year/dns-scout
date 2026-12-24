@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>9.9.9.11</string>
+					<string>149.112.112.11</string>
+					<string>2620:fe::11</string>
+					<string>2620:fe::fe:11</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://dns11.quad9.net/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Quad9 ECS</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>C68F2539-DFF8-5725-89F6-277DFE2B013B</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: Quad9 ECS (https://dns11.quad9.net/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · Quad9 ECS</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>5A06285C-8E5A-56A1-AD84-B67107CAA673</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

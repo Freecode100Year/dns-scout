@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>101.101.101.101</string>
+				</array>
+				<key>ServerURL</key>
+				<string>https://dns.twnic.tw/dns-query</string>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>TWNIC Quad101</string>
+			<key>PayloadIdentifier</key>
+			<string>org.freecode100year.dns-scout.settings</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>D6495F3C-8706-5520-9673-AD4732AC81DC</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Encrypted DNS: TWNIC Quad101 (https://dns.twnic.tw/dns-query)</string>
+	<key>PayloadDisplayName</key>
+	<string>DNS Scout · TWNIC Quad101</string>
+	<key>PayloadIdentifier</key>
+	<string>org.freecode100year.dns-scout</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>569FAB5A-3FFD-56A9-BEAC-67CF037D4657</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
